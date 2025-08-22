@@ -1,0 +1,359 @@
+{% extends "base.html" %}
+
+{% block title %}Spam Management - Telegram Userbot{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Spam Reports -->
+    <div class="col-lg-8 col-md-12">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center flex-wrap">
+                <div>
+                    <i class="fas fa-shield-alt me-2"></i>Spam Reports
+                </div>
+                <div class="d-flex gap-2 mt-2 mt-md-0">
+                    <button class="btn btn-sm btn-outline-primary" onclick="refreshReports()">
+                        <i class="fas fa-sync-alt"></i>
+                        <span class="d-none d-sm-inline ms-1">Refresh</span>
+                    </button>
+                    <button class="btn btn-sm btn-outline-danger" onclick="clearReports()">
+                        <i class="fas fa-trash"></i>
+                        <span class="d-none d-sm-inline ms-1">Clear</span>
+                    </button>
+                </div>
+            </div>
+            <div class="card-body">
+                {% if reports %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Time</th>
+                                    <th>User</th>
+                                    <th>Spam Score</th>
+                                    <th>Action</th>
+                                    <th class="d-none d-md-table-cell">Message Preview</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for report in reports %}
+                                <tr>
+                                    <td>
+                                        <small>{{ report.created_at }}</small>
+                                    </td>
+                                    <td>
+                                        <div>
+                                            <strong>{{ report.username or report.user_id }}</strong>
+                                            <br>
+                                            <small class="text-muted">ID: {{ report.user_id }}</small>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="progress" style="height: 20px;">
+                                            <div class="progress-bar bg-{{ 'danger' if report.spam_score >= 0.8 else 'warning' if report.spam_score >= 0.5 else 'info' }}" 
+                                                 style="width: {{ report.spam_score * 100 }}%">
+                                                {{ "%.1f"|format(report.spam_score * 100) }}%
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-{{ 'danger' if report.action_taken == 'block' else 'warning' if report.action_taken == 'warn' else 'info' }}">
+                                            {{ report.action_taken.upper() }}
+                                        </span>
+                                    </td>
+                                    <td class="d-none d-md-table-cell">
+                                        <span title="{{ report.message_text }}">
+                                            {{ report.message_text[:50] }}{% if report.message_text|length > 50 %}...{% endif %}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group btn-group-sm d-flex flex-column flex-sm-row">
+                                            <button class="btn btn-outline-success mb-1 mb-sm-0" onclick="whitelistUser({{ report.user_id }})" title="Whitelist User">
+                                                <i class="fas fa-check"></i>
+                                                <span class="d-none d-sm-inline ms-1">Whitelist</span>
+                                            </button>
+                                            <button class="btn btn-outline-danger mb-1 mb-sm-0" onclick="blacklistUser({{ report.user_id }})" title="Blacklist User">
+                                                <i class="fas fa-ban"></i>
+                                                <span class="d-none d-sm-inline ms-1">Blacklist</span>
+                                            </button>
+                                            <button class="btn btn-outline-info" onclick="viewReportDetails({{ report.id }})" title="View Details">
+                                                <i class="fas fa-eye"></i>
+                                                <span class="d-none d-sm-inline ms-1">Details</span>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="text-center text-muted py-4">
+                        <i class="fas fa-shield-alt fa-3x mb-3"></i>
+                        <p>No spam reports found</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- Quick Actions -->
+    <div class="col-lg-4 col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-bolt me-2"></i>Quick Actions
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <button class="btn btn-primary" onclick="exportSpamData()">
+                        <i class="fas fa-download me-2"></i>Export Spam Data
+                    </button>
+                    <button class="btn btn-warning" onclick="clearAllReports()">
+                        <i class="fas fa-trash me-2"></i>Clear All Reports
+                    </button>
+                    <button class="btn btn-info" onclick="viewSpamStats()">
+                        <i class="fas fa-chart-bar me-2"></i>View Statistics
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Spam Settings -->
+        <div class="card mt-3">
+            <div class="card-header">
+                <i class="fas fa-cog me-2"></i>Spam Settings
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('update_spam_settings') }}">
+                    <div class="mb-3">
+                        <label for="spam_threshold" class="form-label">Spam Threshold</label>
+                        <input type="range" class="form-range" id="spam_threshold" name="spam_threshold" 
+                               min="0.1" max="1.0" step="0.1" value="{{ settings.spam_threshold }}">
+                        <div class="d-flex justify-content-between">
+                            <small>0.1 (Sensitive)</small>
+                            <small id="threshold_value">{{ settings.spam_threshold }}</small>
+                            <small>1.0 (Strict)</small>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="auto_block" name="auto_block" 
+                                   {% if settings.auto_block %}checked{% endif %}>
+                            <label class="form-check-label" for="auto_block">
+                                Auto-block high-risk users
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="psychological_warfare" name="psychological_warfare" 
+                                   {% if settings.psychological_warfare %}checked{% endif %}>
+                            <label class="form-check-label" for="psychological_warfare">
+                                Enable psychological warfare
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="fas fa-save me-2"></i>Save Settings
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="card mt-3">
+            <div class="card-header">
+                <i class="fas fa-clock me-2"></i>Recent Activity
+            </div>
+            <div class="card-body">
+                <div class="activity-list">
+                    {% for activity in recent_activity %}
+                    <div class="activity-item d-flex align-items-start">
+                        <i class="fas fa-circle text-{{ activity.level }} me-2 mt-1"></i>
+                        <div class="flex-grow-1">
+                            <div class="fw-bold">{{ activity.message }}</div>
+                            <small class="text-muted">{{ activity.timestamp }}</small>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Report Details Modal -->
+<div class="modal fade" id="reportModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Spam Report Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="reportModalBody">
+                <!-- Content will be loaded dynamically -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" onclick="takeAction()">Take Action</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .activity-item {
+        padding: 10px 0;
+        border-bottom: 1px solid #e9ecef;
+    }
+    
+    .activity-item:last-child {
+        border-bottom: none;
+    }
+    
+    .activity-list {
+        max-height: 300px;
+        overflow-y: auto;
+    }
+    
+    /* Mobile responsive improvements */
+    @media (max-width: 768px) {
+        .table-responsive {
+            font-size: 0.85rem;
+        }
+        
+        .btn-group-sm > .btn {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.75rem;
+        }
+        
+        .activity-list {
+            max-height: 200px;
+        }
+        
+        .modal-dialog {
+            margin: 10px;
+        }
+    }
+    
+    @media (max-width: 576px) {
+        .table-responsive {
+            font-size: 0.8rem;
+        }
+        
+        .btn-group-sm > .btn {
+            padding: 0.2rem 0.4rem;
+            font-size: 0.7rem;
+        }
+        
+        .activity-list {
+            max-height: 150px;
+        }
+    }
+</style>
+
+<script>
+    // Update threshold value display
+    document.getElementById('spam_threshold').addEventListener('input', function() {
+        document.getElementById('threshold_value').textContent = this.value;
+    });
+
+    function refreshReports() {
+        location.reload();
+    }
+
+    function clearReports() {
+        if (confirm('Are you sure you want to clear all spam reports?')) {
+            // Implement clear functionality
+            alert('Clear functionality will be implemented soon!');
+        }
+    }
+
+    function clearAllReports() {
+        if (confirm('Are you sure you want to clear all spam reports? This action cannot be undone.')) {
+            // Implement clear all functionality
+            alert('Clear all functionality will be implemented soon!');
+        }
+    }
+
+    function exportSpamData() {
+        // Implement export functionality
+        alert('Export functionality will be implemented soon!');
+    }
+
+    function viewSpamStats() {
+        // Implement stats view functionality
+        alert('Statistics view will be implemented soon!');
+    }
+
+    function whitelistUser(userId) {
+        if (confirm('Are you sure you want to whitelist this user?')) {
+            // Implement whitelist functionality
+            alert('Whitelist functionality will be implemented soon!');
+        }
+    }
+
+    function blacklistUser(userId) {
+        if (confirm('Are you sure you want to blacklist this user?')) {
+            // Implement blacklist functionality
+            alert('Blacklist functionality will be implemented soon!');
+        }
+    }
+
+    function viewReportDetails(reportId) {
+        // Load report details into modal
+        const modalBody = document.getElementById('reportModalBody');
+        modalBody.innerHTML = `
+            <div class="text-center">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <p class="mt-2">Loading report details...</p>
+            </div>
+        `;
+        
+        const modal = new bootstrap.Modal(document.getElementById('reportModal'));
+        modal.show();
+        
+        // Simulate loading report details
+        setTimeout(() => {
+            modalBody.innerHTML = `
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>Report Information</h6>
+                        <p><strong>Report ID:</strong> ${reportId}</p>
+                        <p><strong>Timestamp:</strong> ${new Date().toLocaleString()}</p>
+                        <p><strong>Spam Score:</strong> 0.85 (High Risk)</p>
+                        <p><strong>Action Taken:</strong> Warning</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>User Information</h6>
+                        <p><strong>User ID:</strong> 123456789</p>
+                        <p><strong>Username:</strong> @spammer</p>
+                        <p><strong>First Seen:</strong> 2024-01-15</p>
+                        <p><strong>Reports:</strong> 3</p>
+                    </div>
+                </div>
+                <hr>
+                <div class="row">
+                    <div class="col-12">
+                        <h6>Message Content</h6>
+                        <div class="alert alert-warning">
+                            This is the spam message content that was detected...
+                        </div>
+                    </div>
+                </div>
+            `;
+        }, 1000);
+    }
+
+    function takeAction() {
+        // Implement action functionality
+        alert('Action functionality will be implemented soon!');
+    }
+</script>
+{% endblock %}

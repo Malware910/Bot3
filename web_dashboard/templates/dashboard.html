@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telegram Userbot Dashboard</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+            --dark-color: #343a40;
+            --light-color: #f8f9fa;
+            --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-success: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            --gradient-warning: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%);
+            --gradient-danger: linear-gradient(135deg, #dc3545 0%, #e83e8c 100%);
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+
+        .dashboard-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            margin: 20px;
+            padding: 30px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: var(--gradient-primary);
+            border-radius: 15px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .status-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: none;
+            text-align: center;
+        }
+
+        .status-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .status-card.online {
+            border-left: 5px solid var(--success-color);
+        }
+
+        .status-card.offline {
+            border-left: 5px solid var(--danger-color);
+        }
+
+        .status-card.warning {
+            border-left: 5px solid var(--warning-color);
+        }
+
+        .status-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .status-icon.online {
+            color: var(--success-color);
+        }
+
+        .status-icon.offline {
+            color: var(--danger-color);
+        }
+
+        .status-icon.warning {
+            color: var(--warning-color);
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: #6c757d;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .chart-container {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .activity-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .activity-item {
+            padding: 15px;
+            border-bottom: 1px solid #e9ecef;
+            transition: background-color 0.3s ease;
+        }
+
+        .activity-item:hover {
+            background-color: #f8f9fa;
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            font-size: 1.2rem;
+            margin-right: 10px;
+            width: 20px;
+        }
+
+        .activity-icon.info {
+            color: var(--primary-color);
+        }
+
+        .activity-icon.warning {
+            color: var(--warning-color);
+        }
+
+        .activity-icon.error {
+            color: var(--danger-color);
+        }
+
+        .activity-icon.success {
+            color: var(--success-color);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .feature-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+
+        .feature-description {
+            color: #6c757d;
+            line-height: 1.6;
+        }
+
+        .refresh-btn {
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: 10px;
+            padding: 12px 25px;
+            color: white;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .refresh-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .loading-spinner {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .spinner-border {
+            width: 3rem;
+            height: 3rem;
+        }
+
+        .alert {
+            border-radius: 10px;
+            border: none;
+            margin-bottom: 20px;
+        }
+
+        .progress {
+            height: 8px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .badge {
+            font-size: 0.8rem;
+            padding: 5px 10px;
+            border-radius: 20px;
+        }
+
+        /* Mobile Responsive Styles */
+        @media (max-width: 768px) {
+            .dashboard-container {
+                margin: 10px;
+                padding: 20px;
+                border-radius: 15px;
+            }
+
+            .header {
+                padding: 15px;
+                margin-bottom: 30px;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .header p {
+                font-size: 1rem;
+            }
+
+            .status-card {
+                padding: 20px;
+                margin-bottom: 20px;
+            }
+
+            .status-icon {
+                font-size: 2rem;
+            }
+
+            .stat-card {
+                padding: 20px;
+                margin-bottom: 20px;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+
+            .stat-label {
+                font-size: 0.9rem;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .feature-card {
+                padding: 20px;
+            }
+
+            .feature-icon {
+                font-size: 2.5rem;
+            }
+
+            .feature-title {
+                font-size: 1.2rem;
+            }
+
+            .chart-container {
+                padding: 20px;
+                margin-bottom: 20px;
+            }
+
+            .activity-card {
+                padding: 20px;
+                margin-bottom: 20px;
+                max-height: 300px;
+            }
+
+            .activity-item {
+                padding: 12px;
+            }
+
+            .refresh-btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .dashboard-container {
+                margin: 5px;
+                padding: 15px;
+                border-radius: 10px;
+            }
+
+            .header {
+                padding: 12px;
+                margin-bottom: 25px;
+            }
+
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .header p {
+                font-size: 0.9rem;
+            }
+
+            .status-card {
+                padding: 15px;
+                margin-bottom: 15px;
+            }
+
+            .status-icon {
+                font-size: 1.8rem;
+            }
+
+            .stat-card {
+                padding: 15px;
+                margin-bottom: 15px;
+            }
+
+            .stat-number {
+                font-size: 1.8rem;
+            }
+
+            .stat-label {
+                font-size: 0.8rem;
+            }
+
+            .feature-card {
+                padding: 15px;
+            }
+
+            .feature-icon {
+                font-size: 2rem;
+            }
+
+            .feature-title {
+                font-size: 1.1rem;
+            }
+
+            .feature-description {
+                font-size: 0.9rem;
+            }
+
+            .chart-container {
+                padding: 15px;
+                margin-bottom: 15px;
+            }
+
+            .activity-card {
+                padding: 15px;
+                margin-bottom: 15px;
+                max-height: 250px;
+            }
+
+            .activity-item {
+                padding: 10px;
+                font-size: 0.9rem;
+            }
+
+            .refresh-btn {
+                padding: 8px 16px;
+                font-size: 0.85rem;
+            }
+        }
+
+        /* Custom scrollbar */
+        .activity-card::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .activity-card::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .activity-card::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 10px;
+        }
+
+        .activity-card::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary-color);
+        }
+
+        /* Animation classes */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Mobile-specific improvements */
+        @media (max-width: 768px) {
+            .row > [class*="col-"] {
+                margin-bottom: 15px;
+            }
+            
+            .btn-group {
+                display: flex;
+                flex-direction: column;
+                gap: 5px;
+            }
+            
+            .btn-group .btn {
+                border-radius: 8px !important;
+            }
+            
+            .d-grid {
+                gap: 10px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .row > [class*="col-"] {
+                margin-bottom: 10px;
+            }
+            
+            .btn-group {
+                gap: 3px;
+            }
+            
+            .d-grid {
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <div class="header">
+            <h1><i class="fas fa-robot"></i> Telegram Userbot Dashboard</h1>
+            <p>Advanced AI-Powered Telegram Userbot Management System</p>
+        </div>
+
+        <!-- System Status -->
+        <div class="row mb-4">
+            <div class="col-lg-3 col-md-6 col-sm-6">
+                <div class="status-card" id="userbot-status-card">
+                    <div class="status-icon" id="userbot-status-icon">
+                        <i class="fas fa-circle-notch fa-spin"></i>
+                    </div>
+                    <h5>Userbot Status</h5>
+                    <p id="userbot-status">Checking...</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 col-sm-6">
+                <div class="status-card" id="database-status-card">
+                    <div class="status-icon" id="database-status-icon">
+                        <i class="fas fa-circle-notch fa-spin"></i>
+                    </div>
+                    <h5>Database</h5>
+                    <p id="database-status">Checking...</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 col-sm-6">
+                <div class="status-card" id="spam-status-card">
+                    <div class="status-icon" id="spam-status-icon">
+                        <i class="fas fa-circle-notch fa-spin"></i>
+                    </div>
+                    <h5>Spam Protection</h5>
+                    <p id="spam-status">Checking...</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 col-sm-6">
+                <div class="status-card" id="ghost-status-card">
+                    <div class="status-icon" id="ghost-status-icon">
+                        <i class="fas fa-circle-notch fa-spin"></i>
+                    </div>
+                    <h5>Ghost Mode</h5>
+                    <p id="ghost-status">Checking...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics -->
+        <div class="row mb-4">
+            <div class="col-lg-3 col-md-6 col-sm-6">
+                <div class="stat-card">
+                    <div class="stat-number" id="total-users">-</div>
+                    <div class="stat-label">Total Users</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 col-sm-6">
+                <div class="stat-card">
+                    <div class="stat-number" id="spam-reports">-</div>
+                    <div class="stat-label">Spam Reports</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 col-sm-6">
+                <div class="stat-card">
+                    <div class="stat-number" id="blacklisted-users">-</div>
+                    <div class="stat-label">Blacklisted Users</div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 col-sm-6">
+                <div class="stat-card">
+                    <div class="stat-number" id="whitelisted-users">-</div>
+                    <div class="stat-label">Whitelisted Users</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feature Grid -->
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="feature-title">Advanced Spam Protection</div>
+                <div class="feature-description">
+                    Multi-layered spam detection with psychological warfare and AI-powered analysis
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <div class="feature-title">AI Assistant</div>
+                <div class="feature-description">
+                    Intelligent responses, mood analysis, and context-aware interactions
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-gamepad"></i>
+                </div>
+                <div class="feature-title">Gaming System</div>
+                <div class="feature-description">
+                    Multiple mini-games including trivia, hangman, and word association
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-cloud-sun"></i>
+                </div>
+                <div class="feature-title">Weather Integration</div>
+                <div class="feature-description">
+                    Real-time weather data, forecasts, and location-based alerts
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="feature-title">Analytics Dashboard</div>
+                <div class="feature-description">
+                    Comprehensive statistics and real-time monitoring
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-cogs"></i>
+                </div>
+                <div class="feature-title">Automation Tools</div>
+                <div class="feature-description">
+                    Auto-forwarding, reminders, and smart task management
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts and Activity -->
+        <div class="row">
+            <div class="col-lg-8 col-md-12">
+                <div class="chart-container">
+                    <h5><i class="fas fa-chart-bar"></i> System Activity</h5>
+                    <div style="position: relative; height: 300px;">
+                        <canvas id="activityChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-12">
+                <div class="activity-card">
+                    <h5><i class="fas fa-list"></i> Recent Activity</h5>
+                    <div id="recent-activity">
+                        <div class="loading-spinner">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- System Info -->
+        <div class="row mt-4">
+            <div class="col-lg-6 col-md-12">
+                <div class="chart-container">
+                    <h5><i class="fas fa-info-circle"></i> System Information</h5>
+                    <div id="system-info">
+                        <p><strong>Last Update:</strong> <span id="last-update">-</span></p>
+                        <p><strong>Uptime:</strong> <span id="uptime">-</span></p>
+                        <p><strong>Version:</strong> <span id="version">1.0.0</span></p>
+                        <p><strong>Features Active:</strong> <span id="active-features">-</span></p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-12">
+                <div class="chart-container">
+                    <h5><i class="fas fa-tools"></i> Quick Actions</h5>
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-primary refresh-btn" onclick="updateDashboard()">
+                            <i class="fas fa-sync-alt"></i> Refresh Dashboard
+                        </button>
+                        <button class="btn btn-success" onclick="exportData()">
+                            <i class="fas fa-download"></i> Export Data
+                        </button>
+                        <button class="btn btn-warning" onclick="showLogs()">
+                            <i class="fas fa-file-alt"></i> View Logs
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script>
+        let activityChart;
+        let updateInterval;
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeChart();
+            updateDashboard();
+            startAutoRefresh();
+        });
+
+        function initializeChart() {
+            const ctx = document.getElementById('activityChart').getContext('2d');
+            activityChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: [],
+                    datasets: [{
+                        label: 'Messages Processed',
+                        data: [],
+                        borderColor: '#667eea',
+                        backgroundColor: 'rgba(102, 126, 234, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }, {
+                        label: 'Spam Detected',
+                        data: [],
+                        borderColor: '#dc3545',
+                        backgroundColor: 'rgba(220, 53, 69, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                usePointStyle: true,
+                                padding: 15,
+                                font: {
+                                    size: window.innerWidth < 768 ? 10 : 12
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                font: {
+                                    size: window.innerWidth < 768 ? 10 : 12
+                                }
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                font: {
+                                    size: window.innerWidth < 768 ? 10 : 12
+                                }
+                            }
+                        }
+                    },
+                    interaction: {
+                        intersect: false,
+                        mode: 'index'
+                    }
+                }
+            });
+        }
+
+        async function updateDashboard() {
+            try {
+                showLoading();
+                
+                const response = await fetch('/api/stats');
+                const data = await response.json();
+                
+                updateSystemStatus(data.status);
+                updateStatistics(data.stats);
+                updateRecentActivity(data.activity);
+                updateChart(data.chart_data);
+                updateSystemInfo(data);
+                
+                hideLoading();
+            } catch (error) {
+                console.error('Error updating dashboard:', error);
+                hideLoading();
+                showError('Failed to update dashboard. Please try again.');
+            }
+        }
+
+        function updateSystemStatus(status) {
+            // Userbot Status
+            updateStatusCard('userbot', status.userbot, status.userbot === 'online' ? 'online' : 'offline');
+            
+            // Database Status
+            updateStatusCard('database', status.database, status.database === 'connected' ? 'online' : 'offline');
+            
+            // Spam Protection Status
+            updateStatusCard('spam', status.spam_protection, status.spam_protection === 'active' ? 'online' : 'warning');
+            
+            // Ghost Mode Status
+            updateStatusCard('ghost', status.ghost_mode, status.ghost_mode === 'enabled' ? 'warning' : 'online');
+        }
+
+        function updateStatusCard(type, status, state) {
+            const card = document.getElementById(`${type}-status-card`);
+            const icon = document.getElementById(`${type}-status-icon`);
+            const text = document.getElementById(`${type}-status`);
+            
+            // Remove existing classes
+            card.className = card.className.replace(/online|offline|warning/g, '');
+            icon.className = icon.className.replace(/online|offline|warning/g, '');
+            
+            // Add new classes
+            card.classList.add(state);
+            icon.classList.add(state);
+            
+            // Update icon and text
+            if (state === 'online') {
+                icon.innerHTML = '<i class="fas fa-check-circle"></i>';
+                text.textContent = status;
+            } else if (state === 'offline') {
+                icon.innerHTML = '<i class="fas fa-times-circle"></i>';
+                text.textContent = status;
+            } else if (state === 'warning') {
+                icon.innerHTML = '<i class="fas fa-exclamation-triangle"></i>';
+                text.textContent = status;
+            }
+        }
+
+        function updateStatistics(stats) {
+            document.getElementById('total-users').textContent = stats.total_users || 0;
+            document.getElementById('spam-reports').textContent = stats.spam_reports || 0;
+            document.getElementById('blacklisted-users').textContent = stats.blacklisted_users || 0;
+            document.getElementById('whitelisted-users').textContent = stats.whitelisted_users || 0;
+        }
+
+        function updateRecentActivity(activity) {
+            const container = document.getElementById('recent-activity');
+            
+            if (!activity || activity.length === 0) {
+                container.innerHTML = '<p class="text-muted">No recent activity</p>';
+                return;
+            }
+            
+            let html = '';
+            activity.forEach(item => {
+                const iconClass = getActivityIcon(item.level);
+                const time = new Date(item.timestamp).toLocaleTimeString();
+                
+                html += `
+                    <div class="activity-item fade-in">
+                        <i class="fas ${iconClass} activity-icon ${item.level}"></i>
+                        <span class="fw-bold">${item.message}</span>
+                        <br>
+                        <small class="text-muted">${time}</small>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+
+        function getActivityIcon(level) {
+            switch (level) {
+                case 'info': return 'fa-info-circle';
+                case 'warning': return 'fa-exclamation-triangle';
+                case 'error': return 'fa-times-circle';
+                case 'success': return 'fa-check-circle';
+                default: return 'fa-circle';
+            }
+        }
+
+        function updateChart(chartData) {
+            if (!chartData || !activityChart) return;
+            
+            activityChart.data.labels = chartData.labels || [];
+            activityChart.data.datasets[0].data = chartData.messages || [];
+            activityChart.data.datasets[1].data = chartData.spam || [];
+            activityChart.update();
+        }
+
+        function updateSystemInfo(data) {
+            document.getElementById('last-update').textContent = data.last_update || 'Never';
+            document.getElementById('uptime').textContent = data.uptime || 'Unknown';
+            document.getElementById('active-features').textContent = data.active_features || '0';
+        }
+
+        function showLoading() {
+            document.querySelectorAll('.loading-spinner').forEach(spinner => {
+                spinner.style.display = 'block';
+            });
+        }
+
+        function hideLoading() {
+            document.querySelectorAll('.loading-spinner').forEach(spinner => {
+                spinner.style.display = 'none';
+            });
+        }
+
+        function showError(message) {
+            const alert = document.createElement('div');
+            alert.className = 'alert alert-danger fade-in';
+            alert.innerHTML = `
+                <i class="fas fa-exclamation-triangle"></i>
+                ${message}
+            `;
+            
+            const container = document.querySelector('.dashboard-container');
+            container.insertBefore(alert, container.firstChild);
+            
+            setTimeout(() => {
+                alert.remove();
+            }, 5000);
+        }
+
+        function startAutoRefresh() {
+            updateInterval = setInterval(updateDashboard, 30000); // Update every 30 seconds
+        }
+
+        function stopAutoRefresh() {
+            if (updateInterval) {
+                clearInterval(updateInterval);
+            }
+        }
+
+        function exportData() {
+            // Placeholder for export functionality
+            alert('Export functionality will be implemented soon!');
+        }
+
+        function showLogs() {
+            // Placeholder for logs functionality
+            alert('Log viewer will be implemented soon!');
+        }
+
+        // Handle window resize for chart responsiveness
+        window.addEventListener('resize', function() {
+            if (activityChart) {
+                activityChart.resize();
+            }
+        });
+
+        // Cleanup on page unload
+        window.addEventListener('beforeunload', function() {
+            stopAutoRefresh();
+        });
+    </script>
+</body>
+</html>

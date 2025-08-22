@@ -1,0 +1,379 @@
+2025-08-23 02:40:55,993 - __main__ - INFO - Database initialized successfully
+2025-08-23 02:40:56,058 - __main__ - INFO - Telegram client initialized
+2025-08-23 02:40:56,063 - features.privacy_security - INFO - Auto-delete thread started
+2025-08-23 02:40:57,636 - features.productivity - ERROR - Failed to initialize Google Drive: [Errno 2] No such file or directory: 'path/to/credentials.json'
+2025-08-23 02:40:58,826 - features.productivity - INFO - Notion client initialized
+2025-08-23 02:40:58,841 - features.productivity - INFO - Reminder thread started
+2025-08-23 02:40:58,842 - __main__ - INFO - Feature managers initialized
+2025-08-23 02:40:58,842 - __main__ - INFO - Event handlers configured
+2025-08-23 02:40:58,842 - __main__ - INFO - Starting Telegram Userbot...
+2025-08-23 02:40:58,845 - telethon.network.mtprotosender - INFO - Connecting to 149.154.167.51:443/TcpFull...
+2025-08-23 02:41:00,454 - telethon.network.mtprotosender - INFO - Connection to 149.154.167.51:443/TcpFull complete!
+2025-08-23 02:41:11,138 - telethon.client.users - INFO - Phone migrated to 5
+2025-08-23 02:41:11,288 - telethon.client.telegrambaseclient - INFO - Reconnecting to new data center 5
+2025-08-23 02:41:11,458 - telethon.network.mtprotosender - INFO - Disconnecting from 149.154.167.51:443/TcpFull...
+2025-08-23 02:41:11,460 - telethon.network.mtprotosender - INFO - Disconnection from 149.154.167.51:443/TcpFull complete!
+2025-08-23 02:41:11,461 - telethon.network.mtprotosender - INFO - Connecting to 91.108.56.145:443/TcpFull...
+2025-08-23 02:41:12,676 - telethon.network.mtprotosender - INFO - Connection to 91.108.56.145:443/TcpFull complete!
+2025-08-23 02:41:31,741 - __main__ - INFO - Logged in as: Sahan (@Trex510)
+2025-08-23 02:41:31,966 - __main__ - INFO - Userbot started successfully!
+2025-08-23 02:42:32,145 - __main__ - INFO - Received signal 2, shutting down...
+2025-08-23 02:42:32,146 - __main__ - INFO - Stopping Telegram Userbot...
+2025-08-23 02:42:36,099 - features.privacy_security - INFO - Privacy manager stopped
+2025-08-23 02:42:41,107 - features.productivity - INFO - Productivity manager stopped
+2025-08-23 02:42:41,109 - features.social_management - INFO - Social manager stopped
+2025-08-23 02:42:41,110 - telethon.network.mtprotosender - INFO - Disconnecting from 91.108.56.145:443/TcpFull...
+2025-08-23 02:42:41,112 - telethon.network.mtprotosender - INFO - Disconnection from 91.108.56.145:443/TcpFull complete!
+2025-08-23 02:42:41,125 - telethon.network.mtprotosender - INFO - Not disconnecting (already have no connection)
+2025-08-23 02:42:41,150 - __main__ - INFO - Userbot stopped successfully!
+2025-08-23 02:42:41,153 - __main__ - INFO - Stopping Telegram Userbot...
+2025-08-23 02:42:41,153 - features.privacy_security - INFO - Privacy manager stopped
+2025-08-23 02:42:46,166 - features.productivity - INFO - Productivity manager stopped
+2025-08-23 02:42:46,166 - features.social_management - INFO - Social manager stopped
+2025-08-23 02:42:46,167 - telethon.network.mtprotosender - INFO - Not disconnecting (already have no connection)
+2025-08-23 02:42:46,180 - __main__ - INFO - Userbot stopped successfully!
+2025-08-23 02:46:30,432 - __main__ - INFO - Database initialized successfully
+2025-08-23 02:46:30,437 - __main__ - ERROR - Failed to initialize Telegram client: invalid literal for int() with base 10: 'your_api_id_here'
+2025-08-23 02:47:38,125 - __main__ - INFO - Database initialized successfully
+2025-08-23 02:47:38,127 - __main__ - INFO - Telegram client initialized
+2025-08-23 02:47:38,130 - features.privacy_security - INFO - Auto-delete thread started
+2025-08-23 02:47:38,142 - features.productivity - INFO - Reminder thread started
+2025-08-23 02:47:38,146 - __main__ - INFO - Feature managers initialized
+2025-08-23 02:47:38,147 - __main__ - INFO - Event handlers configured
+2025-08-23 02:47:38,147 - __main__ - INFO - Starting Telegram Userbot...
+2025-08-23 02:47:38,147 - telethon.network.mtprotosender - INFO - Connecting to 91.108.56.145:443/TcpFull...
+2025-08-23 02:47:38,191 - telethon.network.mtprotosender - INFO - Connection to 91.108.56.145:443/TcpFull complete!
+2025-08-23 02:47:38,511 - __main__ - INFO - Logged in as: Sahan (@Trex510)
+2025-08-23 02:47:38,527 - __main__ - INFO - Userbot started successfully!
+2025-08-23 02:51:02,775 - __main__ - INFO - Database initialized successfully
+2025-08-23 02:51:02,777 - __main__ - INFO - Telegram client initialized
+2025-08-23 02:51:02,780 - features.privacy_security - INFO - Auto-delete thread started
+2025-08-23 02:51:02,794 - features.productivity - INFO - Reminder thread started
+2025-08-23 02:51:02,795 - __main__ - INFO - Feature managers initialized
+2025-08-23 02:51:02,796 - __main__ - INFO - Event handlers configured
+2025-08-23 02:51:02,796 - __main__ - INFO - Starting Telegram Userbot...
+2025-08-23 02:51:02,797 - telethon.network.mtprotosender - INFO - Connecting to 91.108.56.145:443/TcpFull...
+2025-08-23 02:51:02,839 - telethon.network.mtprotosender - INFO - Connection to 91.108.56.145:443/TcpFull complete!
+2025-08-23 02:51:03,163 - __main__ - INFO - Logged in as: Sahan (@Trex510)
+2025-08-23 02:51:03,251 - __main__ - INFO - Userbot started successfully!
+2025-08-23 02:51:28,025 - __main__ - INFO - Database initialized successfully
+2025-08-23 02:51:28,028 - __main__ - INFO - Telegram client initialized
+2025-08-23 02:51:28,031 - features.privacy_security - INFO - Auto-delete thread started
+2025-08-23 02:51:28,047 - features.productivity - INFO - Reminder thread started
+2025-08-23 02:51:28,048 - __main__ - INFO - Feature managers initialized
+2025-08-23 02:51:28,049 - __main__ - INFO - Event handlers configured
+2025-08-23 02:51:28,050 - __main__ - INFO - Starting Telegram Userbot...
+2025-08-23 02:51:28,051 - telethon.network.mtprotosender - INFO - Connecting to 91.108.56.145:443/TcpFull...
+2025-08-23 02:51:28,102 - telethon.network.mtprotosender - INFO - Connection to 91.108.56.145:443/TcpFull complete!
+2025-08-23 02:51:28,554 - __main__ - INFO - Logged in as: Sahan (@Trex510)
+2025-08-23 02:51:28,577 - __main__ - INFO - Userbot started successfully!
+2025-08-23 02:53:09,269 - __main__ - INFO - Database initialized successfully
+2025-08-23 02:53:09,271 - __main__ - INFO - Telegram client initialized
+2025-08-23 02:53:09,274 - features.privacy_security - INFO - Auto-delete thread started
+2025-08-23 02:53:09,289 - features.productivity - INFO - Reminder thread started
+2025-08-23 02:53:09,290 - __main__ - INFO - Feature managers initialized
+2025-08-23 02:53:09,290 - __main__ - INFO - Event handlers configured
+2025-08-23 02:53:09,291 - __main__ - INFO - Starting Telegram Userbot...
+2025-08-23 02:53:09,292 - telethon.network.mtprotosender - INFO - Connecting to 91.108.56.145:443/TcpFull...
+2025-08-23 02:53:09,354 - telethon.network.mtprotosender - INFO - Connection to 91.108.56.145:443/TcpFull complete!
+2025-08-23 02:53:09,803 - __main__ - INFO - Logged in as: Sahan (@Trex510)
+2025-08-23 02:53:09,816 - __main__ - INFO - Userbot started successfully!
+2025-08-23 02:53:59,610 - __main__ - INFO - Received signal 2, shutting down...
+2025-08-23 02:53:59,612 - __main__ - INFO - Stopping Telegram Userbot...
+2025-08-23 02:54:04,642 - features.privacy_security - INFO - Privacy manager stopped
+2025-08-23 02:54:09,295 - features.productivity - INFO - Productivity manager stopped
+2025-08-23 02:54:09,297 - features.social_management - INFO - Social manager stopped
+2025-08-23 02:54:09,300 - telethon.network.mtprotosender - INFO - Disconnecting from 91.108.56.145:443/TcpFull...
+2025-08-23 02:54:09,303 - telethon.network.mtprotosender - INFO - Disconnection from 91.108.56.145:443/TcpFull complete!
+2025-08-23 02:54:09,320 - telethon.network.mtprotosender - INFO - Not disconnecting (already have no connection)
+2025-08-23 02:54:09,336 - __main__ - INFO - Userbot stopped successfully!
+2025-08-23 02:54:09,339 - __main__ - INFO - Stopping Telegram Userbot...
+2025-08-23 02:54:09,340 - features.privacy_security - INFO - Privacy manager stopped
+2025-08-23 02:54:09,341 - features.productivity - INFO - Productivity manager stopped
+2025-08-23 02:54:09,341 - features.social_management - INFO - Social manager stopped
+2025-08-23 02:54:09,342 - telethon.network.mtprotosender - INFO - Not disconnecting (already have no connection)
+2025-08-23 02:54:09,353 - __main__ - INFO - Userbot stopped successfully!
+2025-08-23 02:54:34,264 - __main__ - INFO - Database initialized successfully
+2025-08-23 02:54:34,266 - __main__ - INFO - Telegram client initialized
+2025-08-23 02:54:34,269 - features.privacy_security - INFO - Auto-delete thread started
+2025-08-23 02:54:34,277 - features.productivity - INFO - Reminder thread started
+2025-08-23 02:54:34,287 - __main__ - INFO - Feature managers initialized
+2025-08-23 02:54:34,288 - __main__ - INFO - Event handlers configured
+2025-08-23 02:54:34,288 - __main__ - INFO - Starting Telegram Userbot...
+2025-08-23 02:54:34,289 - telethon.network.mtprotosender - INFO - Connecting to 91.108.56.145:443/TcpFull...
+2025-08-23 02:54:34,330 - telethon.network.mtprotosender - INFO - Connection to 91.108.56.145:443/TcpFull complete!
+2025-08-23 02:54:34,750 - __main__ - INFO - Logged in as: Sahan (@Trex510)
+2025-08-23 02:54:34,767 - __main__ - INFO - Userbot started successfully!
+2025-08-23 02:54:42,662 - __main__ - INFO - Command received: /help with args: []
+2025-08-23 02:54:59,028 - __main__ - INFO - Command received: /afk with args: ['I', 'am', 'busy', 'now']
+2025-08-23 02:54:59,115 - features.social_management - INFO - AFK mode enabled with message: I am busy now
+2025-08-23 02:55:03,051 - features.social_management - INFO - Sent AFK response to user 1214506912
+2025-08-23 02:58:42,422 - __main__ - INFO - Database initialized successfully
+2025-08-23 02:58:42,425 - __main__ - INFO - Telegram client initialized
+2025-08-23 02:58:42,427 - features.privacy_security - INFO - Auto-delete thread started
+2025-08-23 02:58:42,434 - features.productivity - INFO - Reminder thread started
+2025-08-23 02:58:42,445 - __main__ - INFO - Feature managers initialized
+2025-08-23 02:58:42,445 - __main__ - INFO - Event handlers configured
+2025-08-23 02:58:42,446 - __main__ - INFO - Starting Telegram Userbot...
+2025-08-23 02:58:42,446 - telethon.network.mtprotosender - INFO - Connecting to 91.108.56.145:443/TcpFull...
+2025-08-23 02:58:42,488 - telethon.network.mtprotosender - INFO - Connection to 91.108.56.145:443/TcpFull complete!
+2025-08-23 02:58:42,811 - __main__ - INFO - Logged in as: Sahan (@Trex510)
+2025-08-23 02:58:42,828 - __main__ - INFO - Userbot started successfully!
+2025-08-23 03:07:24,497 - __main__ - INFO - Database initialized successfully
+2025-08-23 03:07:24,500 - __main__ - INFO - Telegram client initialized
+2025-08-23 03:07:24,501 - features.privacy_security - INFO - Auto-delete thread started
+2025-08-23 03:07:24,514 - features.productivity - INFO - Reminder thread started
+2025-08-23 03:07:24,517 - __main__ - INFO - Feature managers initialized
+2025-08-23 03:07:24,518 - __main__ - INFO - Event handlers configured
+2025-08-23 03:07:24,518 - __main__ - INFO - Starting Telegram Userbot...
+2025-08-23 03:07:24,519 - telethon.network.mtprotosender - INFO - Connecting to 91.108.56.145:443/TcpFull...
+2025-08-23 03:07:24,581 - telethon.network.mtprotosender - INFO - Connection to 91.108.56.145:443/TcpFull complete!
+2025-08-23 03:07:25,028 - __main__ - INFO - Logged in as: Sahan (@Trex510)
+2025-08-23 03:07:25,029 - __main__ - ERROR - Error starting userbot: 'TelegramUserbot' object has no attribute '_check_missed_messages'
+2025-08-23 03:07:25,030 - __main__ - ERROR - Unexpected error: 'TelegramUserbot' object has no attribute '_check_missed_messages'
+2025-08-23 03:07:25,030 - __main__ - INFO - Stopping Telegram Userbot...
+2025-08-23 03:07:30,034 - features.privacy_security - INFO - Privacy manager stopped
+2025-08-23 03:07:35,050 - features.productivity - INFO - Productivity manager stopped
+2025-08-23 03:07:35,058 - features.social_management - INFO - Social manager stopped
+2025-08-23 03:07:35,066 - telethon.network.mtprotosender - INFO - Disconnecting from 91.108.56.145:443/TcpFull...
+2025-08-23 03:07:35,074 - telethon.network.mtprotosender - INFO - Disconnection from 91.108.56.145:443/TcpFull complete!
+2025-08-23 03:07:35,089 - __main__ - INFO - Userbot stopped successfully!
+2025-08-23 03:10:21,627 - __main__ - INFO - Database initialized successfully
+2025-08-23 03:10:21,631 - __main__ - INFO - Telegram client initialized
+2025-08-23 03:10:21,635 - features.privacy_security - INFO - Auto-delete thread started
+2025-08-23 03:10:21,651 - features.productivity - INFO - Reminder thread started
+2025-08-23 03:10:21,670 - __main__ - INFO - Feature managers initialized
+2025-08-23 03:10:21,671 - __main__ - INFO - Event handlers configured
+2025-08-23 03:10:21,672 - __main__ - INFO - Starting Telegram Userbot...
+2025-08-23 03:10:21,673 - telethon.network.mtprotosender - INFO - Connecting to 91.108.56.145:443/TcpFull...
+2025-08-23 03:10:21,716 - telethon.network.mtprotosender - INFO - Connection to 91.108.56.145:443/TcpFull complete!
+2025-08-23 03:10:22,073 - __main__ - INFO - Logged in as: Sahan (@Trex510)
+2025-08-23 03:10:22,074 - __main__ - INFO - Checking for missed messages...
+2025-08-23 03:10:22,462 - __main__ - ERROR - Error handling auto-response: type object 'Config' has no attribute 'AUTO_RESPONSES'
+2025-08-23 03:10:23,334 - __main__ - INFO - Processed 1 missed messages while offline
+2025-08-23 03:10:23,501 - __main__ - INFO - Userbot started successfully!
+2025-08-23 03:10:50,873 - __main__ - ERROR - Error handling auto-response: type object 'Config' has no attribute 'AUTO_RESPONSES'
+2025-08-23 03:11:09,905 - __main__ - ERROR - Error handling auto-response: type object 'Config' has no attribute 'AUTO_RESPONSES'
+2025-08-23 03:11:13,689 - __main__ - INFO - Command received: /help with args: []
+2025-08-23 03:11:32,506 - __main__ - ERROR - Error handling auto-response: type object 'Config' has no attribute 'AUTO_RESPONSES'
+2025-08-23 03:11:40,605 - __main__ - ERROR - Error handling auto-response: type object 'Config' has no attribute 'AUTO_RESPONSES'
+2025-08-23 03:11:56,347 - __main__ - INFO - Command received: /check_missed with args: []
+2025-08-23 03:11:56,441 - __main__ - INFO - Checking for missed messages...
+2025-08-23 03:11:57,561 - __main__ - INFO - No missed messages found
+2025-08-23 03:14:22,630 - __main__ - INFO - Database initialized successfully
+2025-08-23 03:14:22,632 - __main__ - INFO - Telegram client initialized
+2025-08-23 03:14:22,633 - features.privacy_security - INFO - Auto-delete thread started
+2025-08-23 03:14:22,638 - features.productivity - INFO - Reminder thread started
+2025-08-23 03:14:22,655 - __main__ - INFO - Feature managers initialized
+2025-08-23 03:14:22,656 - __main__ - INFO - Event handlers configured
+2025-08-23 03:14:22,656 - __main__ - INFO - Starting Telegram Userbot...
+2025-08-23 03:14:22,657 - telethon.network.mtprotosender - INFO - Connecting to 91.108.56.145:443/TcpFull...
+2025-08-23 03:14:22,701 - telethon.network.mtprotosender - INFO - Connection to 91.108.56.145:443/TcpFull complete!
+2025-08-23 03:14:23,044 - __main__ - INFO - Logged in as: Sahan (@Trex510)
+2025-08-23 03:14:23,045 - __main__ - INFO - Checking for missed messages...
+2025-08-23 03:14:24,082 - __main__ - INFO - No missed messages found
+2025-08-23 03:14:24,099 - __main__ - INFO - Userbot started successfully!
+2025-08-23 03:14:45,308 - __main__ - INFO - Spam analysis for message 'Free': {'is_spam': True, 'spam_score': 2.5, 'keywords_found': ['free (suspicious)'], 'action_taken': 'warn', 'user_id': 1214506912, 'chat_id': 1214506912, 'message': 'Free'}
+2025-08-23 03:14:45,308 - __main__ - WARNING - SPAM DETECTED! Score: 2.5, Keywords: ['free (suspicious)']
+2025-08-23 03:14:45,309 - __main__ - WARNING - Spam detected from user 1214506912: {'is_spam': True, 'spam_score': 2.5, 'keywords_found': ['free (suspicious)'], 'action_taken': 'warn', 'user_id': 1214506912, 'chat_id': 1214506912, 'message': 'Free'}
+2025-08-23 03:14:58,197 - __main__ - INFO - Spam analysis for message 'Free': {'is_spam': True, 'spam_score': 2.5, 'keywords_found': ['free (suspicious)'], 'action_taken': 'warn', 'user_id': 1214506912, 'chat_id': 1214506912, 'message': 'Free'}
+2025-08-23 03:14:58,198 - __main__ - WARNING - SPAM DETECTED! Score: 2.5, Keywords: ['free (suspicious)']
+2025-08-23 03:14:58,199 - __main__ - WARNING - Spam detected from user 1214506912: {'is_spam': True, 'spam_score': 2.5, 'keywords_found': ['free (suspicious)'], 'action_taken': 'warn', 'user_id': 1214506912, 'chat_id': 1214506912, 'message': 'Free'}
+2025-08-23 03:16:33,431 - __main__ - INFO - Spam analysis for message '7': {'is_spam': False, 'spam_score': 0.0, 'keywords_found': [], 'action_taken': 'none', 'user_id': 1214506912, 'chat_id': 1214506912, 'message': '7'}
+2025-08-23 03:16:44,493 - __main__ - INFO - Spam analysis for message 'Hiii': {'is_spam': False, 'spam_score': 0.0, 'keywords_found': [], 'action_taken': 'none', 'user_id': 1214506912, 'chat_id': 1214506912, 'message': 'Hiii'}
+2025-08-23 03:16:47,999 - __main__ - INFO - Spam analysis for message 'Free': {'is_spam': True, 'spam_score': 2.5, 'keywords_found': ['free (suspicious)'], 'action_taken': 'warn', 'user_id': 1214506912, 'chat_id': 1214506912, 'message': 'Free'}
+2025-08-23 03:16:47,999 - __main__ - WARNING - SPAM DETECTED! Score: 2.5, Keywords: ['free (suspicious)']
+2025-08-23 03:16:48,000 - __main__ - WARNING - Spam detected from user 1214506912: {'is_spam': True, 'spam_score': 2.5, 'keywords_found': ['free (suspicious)'], 'action_taken': 'warn', 'user_id': 1214506912, 'chat_id': 1214506912, 'message': 'Free'}
+2025-08-23 03:22:10,992 - __main__ - INFO - Spam analysis for message 'Free': {'is_spam': True, 'spam_score': 2.5, 'keywords_found': ['free (suspicious)'], 'action_taken': 'warn', 'user_id': 1214506912, 'chat_id': 1214506912, 'message': 'Free'}
+2025-08-23 03:22:10,993 - __main__ - WARNING - SPAM DETECTED! Score: 2.5, Keywords: ['free (suspicious)']
+2025-08-23 03:22:10,994 - __main__ - WARNING - Spam detected from user 1214506912: {'is_spam': True, 'spam_score': 2.5, 'keywords_found': ['free (suspicious)'], 'action_taken': 'warn', 'user_id': 1214506912, 'chat_id': 1214506912, 'message': 'Free'}
+2025-08-23 03:23:26,726 - __main__ - INFO - Database initialized successfully
+2025-08-23 03:23:26,728 - __main__ - INFO - Telegram client initialized
+2025-08-23 03:23:26,729 - features.privacy_security - INFO - Auto-delete thread started
+2025-08-23 03:23:26,736 - features.productivity - INFO - Reminder thread started
+2025-08-23 03:23:26,749 - __main__ - INFO - Feature managers initialized
+2025-08-23 03:23:26,751 - __main__ - INFO - Event handlers configured
+2025-08-23 03:23:26,752 - __main__ - INFO - Starting Telegram Userbot...
+2025-08-23 03:23:26,753 - telethon.network.mtprotosender - INFO - Connecting to 91.108.56.145:443/TcpFull...
+2025-08-23 03:23:26,795 - telethon.network.mtprotosender - INFO - Connection to 91.108.56.145:443/TcpFull complete!
+2025-08-23 03:23:27,123 - __main__ - INFO - Logged in as: Sahan (@Trex510)
+2025-08-23 03:23:27,124 - __main__ - INFO - Checking for missed messages...
+2025-08-23 03:23:27,448 - __main__ - INFO - Spam analysis for message 'Free': {'is_spam': True, 'spam_score': 2.5, 'keywords_found': ['free (suspicious)'], 'action_taken': 'warn', 'user_id': 1214506912, 'chat_id': 1214506912, 'message': 'Free'}
+2025-08-23 03:23:27,451 - __main__ - WARNING - SPAM DETECTED! Score: 2.5, Keywords: ['free (suspicious)']
+2025-08-23 03:23:27,452 - __main__ - WARNING - Spam detected from user 1214506912: {'is_spam': True, 'spam_score': 2.5, 'keywords_found': ['free (suspicious)'], 'action_taken': 'warn', 'user_id': 1214506912, 'chat_id': 1214506912, 'message': 'Free'}
+2025-08-23 03:23:27,482 - features.spam_detection - WARNING - User 1214506912 has 1 spam violations in 300s window
+2025-08-23 03:29:07,569 - __main__ - INFO - Database initialized successfully
+2025-08-23 03:29:07,571 - __main__ - INFO - Telegram client initialized
+2025-08-23 03:29:07,573 - features.privacy_security - INFO - Auto-delete thread started
+2025-08-23 03:29:07,583 - features.productivity - INFO - Reminder thread started
+2025-08-23 03:29:07,597 - __main__ - INFO - Feature managers initialized
+2025-08-23 03:29:07,598 - __main__ - INFO - Event handlers configured
+2025-08-23 03:29:07,599 - __main__ - INFO - Starting Telegram Userbot...
+2025-08-23 03:29:07,599 - telethon.network.mtprotosender - INFO - Connecting to 91.108.56.145:443/TcpFull...
+2025-08-23 03:29:07,641 - telethon.network.mtprotosender - INFO - Connection to 91.108.56.145:443/TcpFull complete!
+2025-08-23 03:29:07,955 - __main__ - INFO - Logged in as: Sahan (@Trex510)
+2025-08-23 03:29:07,956 - __main__ - INFO - Checking for missed messages...
+2025-08-23 03:29:08,282 - __main__ - INFO - Spam analysis for message 'Free': {'is_spam': True, 'spam_score': 2.5, 'keywords_found': ['free (suspicious)'], 'action_taken': 'warn', 'user_id': 1214506912, 'chat_id': 1214506912, 'message': 'Free'}
+2025-08-23 03:29:08,282 - __main__ - WARNING - SPAM DETECTED! Score: 2.5, Keywords: ['free (suspicious)']
+2025-08-23 03:29:08,283 - __main__ - WARNING - Spam detected from user 1214506912: {'is_spam': True, 'spam_score': 2.5, 'keywords_found': ['free (suspicious)'], 'action_taken': 'warn', 'user_id': 1214506912, 'chat_id': 1214506912, 'message': 'Free'}
+2025-08-23 03:29:08,311 - features.spam_detection - WARNING - User 1214506912 has 1 spam violations in 300s window
+2025-08-23 03:30:17,392 - __main__ - INFO - Received signal 2, shutting down...
+2025-08-23 03:30:17,393 - __main__ - INFO - Stopping Telegram Userbot...
+2025-08-23 03:30:55,436 - __main__ - INFO - Database initialized successfully
+2025-08-23 03:30:55,438 - __main__ - INFO - Telegram client initialized
+2025-08-23 03:30:55,439 - features.privacy_security - INFO - Auto-delete thread started
+2025-08-23 03:30:55,449 - features.productivity - INFO - Reminder thread started
+2025-08-23 03:30:55,457 - __main__ - INFO - Feature managers initialized
+2025-08-23 03:30:55,457 - __main__ - INFO - Event handlers configured
+2025-08-23 03:30:55,458 - __main__ - INFO - Starting Telegram Userbot...
+2025-08-23 03:30:55,458 - telethon.network.mtprotosender - INFO - Connecting to 91.108.56.145:443/TcpFull...
+2025-08-23 03:30:55,500 - telethon.network.mtprotosender - INFO - Connection to 91.108.56.145:443/TcpFull complete!
+2025-08-23 03:30:55,807 - __main__ - INFO - Logged in as: Sahan (@Trex510)
+2025-08-23 03:30:55,807 - __main__ - INFO - Checking for missed messages...
+2025-08-23 03:30:56,662 - __main__ - INFO - No missed messages found
+2025-08-23 03:30:56,674 - __main__ - INFO - Userbot started successfully!
+2025-08-23 03:31:39,539 - __main__ - INFO - Spam analysis for message 'Free': {'is_spam': True, 'spam_score': 2.5, 'keywords_found': ['free (suspicious)'], 'action_taken': 'warn', 'user_id': 1214506912, 'chat_id': 1214506912, 'message': 'Free'}
+2025-08-23 03:31:39,540 - __main__ - WARNING - SPAM DETECTED! Score: 2.5, Keywords: ['free (suspicious)']
+2025-08-23 03:31:39,540 - __main__ - WARNING - Spam detected from user 1214506912: {'is_spam': True, 'spam_score': 2.5, 'keywords_found': ['free (suspicious)'], 'action_taken': 'warn', 'user_id': 1214506912, 'chat_id': 1214506912, 'message': 'Free'}
+2025-08-23 03:31:39,567 - features.spam_detection - WARNING - User 1214506912 has 1 spam violations in 300s window
+2025-08-23 03:34:51,453 - __main__ - INFO - Spam analysis for message '/help': {'is_spam': False, 'spam_score': 0.0, 'keywords_found': [], 'action_taken': 'none', 'user_id': 1214506912, 'chat_id': 1214506912, 'message': '/help'}
+2025-08-23 03:34:51,479 - __main__ - INFO - Command received: /help with args: []
+2025-08-23 03:35:09,674 - __main__ - INFO - Spam analysis for message '/stats': {'is_spam': False, 'spam_score': 0.0, 'keywords_found': [], 'action_taken': 'none', 'user_id': 1214506912, 'chat_id': 1214506912, 'message': '/stats'}
+2025-08-23 03:35:09,698 - __main__ - INFO - Command received: /stats with args: []
+2025-08-23 03:35:25,113 - __main__ - INFO - Spam analysis for message '/Todo buy groceries': {'is_spam': False, 'spam_score': 0.0, 'keywords_found': [], 'action_taken': 'none', 'user_id': 1214506912, 'chat_id': 1214506912, 'message': '/Todo buy groceries'}
+2025-08-23 03:35:25,138 - __main__ - INFO - Command received: /todo with args: ['buy', 'groceries']
+2025-08-23 03:35:25,241 - features.productivity - INFO - Todo created: buy
+2025-08-23 03:35:32,438 - __main__ - INFO - Spam analysis for message '/stats': {'is_spam': False, 'spam_score': 0.0, 'keywords_found': [], 'action_taken': 'none', 'user_id': 1214506912, 'chat_id': 1214506912, 'message': '/stats'}
+2025-08-23 03:35:32,460 - __main__ - INFO - Command received: /stats with args: []
+2025-08-23 03:36:30,943 - __main__ - INFO - Spam analysis for message '/todos': {'is_spam': False, 'spam_score': 0.0, 'keywords_found': [], 'action_taken': 'none', 'user_id': 1214506912, 'chat_id': 1214506912, 'message': '/todos'}
+2025-08-23 03:36:30,967 - __main__ - INFO - Command received: /todos with args: []
+2025-08-23 03:37:29,176 - __main__ - INFO - Database initialized successfully
+2025-08-23 03:37:29,178 - __main__ - INFO - Telegram client initialized
+2025-08-23 03:37:29,179 - features.privacy_security - INFO - Auto-delete thread started
+2025-08-23 03:37:29,188 - features.productivity - INFO - Reminder thread started
+2025-08-23 03:37:29,188 - __main__ - INFO - Feature managers initialized
+2025-08-23 03:37:29,201 - __main__ - INFO - Event handlers configured
+2025-08-23 03:37:29,202 - __main__ - INFO - Starting Telegram Userbot...
+2025-08-23 03:37:29,202 - telethon.network.mtprotosender - INFO - Connecting to 91.108.56.145:443/TcpFull...
+2025-08-23 03:37:29,265 - telethon.network.mtprotosender - INFO - Connection to 91.108.56.145:443/TcpFull complete!
+2025-08-23 03:37:29,697 - __main__ - INFO - Logged in as: Sahan (@Trex510)
+2025-08-23 03:37:29,698 - __main__ - INFO - Checking for missed messages...
+2025-08-23 03:37:31,092 - __main__ - INFO - No missed messages found
+2025-08-23 03:37:31,105 - __main__ - INFO - Userbot started successfully!
+2025-08-23 03:39:12,424 - __main__ - INFO - Received signal 2, shutting down...
+2025-08-23 03:39:12,425 - __main__ - INFO - Stopping Telegram Userbot...
+2025-08-23 03:41:24,432 - __main__ - INFO - Database initialized successfully
+2025-08-23 03:41:24,436 - __main__ - INFO - Telegram client initialized
+2025-08-23 03:41:24,439 - features.privacy_security - INFO - Auto-delete thread started
+2025-08-23 03:41:24,463 - features.productivity - INFO - Reminder thread started
+2025-08-23 03:41:24,466 - __main__ - INFO - Feature managers initialized
+2025-08-23 03:41:24,467 - __main__ - INFO - Event handlers configured
+2025-08-23 03:41:24,468 - __main__ - INFO - Starting Telegram Userbot...
+2025-08-23 03:41:24,468 - telethon.network.mtprotosender - INFO - Connecting to 91.108.56.145:443/TcpFull...
+2025-08-23 03:41:24,509 - telethon.network.mtprotosender - INFO - Connection to 91.108.56.145:443/TcpFull complete!
+2025-08-23 03:41:24,821 - __main__ - INFO - Logged in as: Sahan (@Trex510)
+2025-08-23 03:41:24,822 - __main__ - INFO - Checking for missed messages...
+2025-08-23 03:41:25,776 - __main__ - INFO - No missed messages found
+2025-08-23 03:41:25,789 - __main__ - INFO - Userbot started successfully!
+2025-08-23 03:47:54,199 - __main__ - INFO - Received signal 2, shutting down...
+2025-08-23 03:47:54,199 - __main__ - INFO - Stopping Telegram Userbot...
+2025-08-23 03:48:19,833 - __main__ - INFO - Database initialized successfully
+2025-08-23 03:48:19,835 - __main__ - INFO - Telegram client initialized
+2025-08-23 03:48:19,854 - features.privacy_security - INFO - Auto-delete thread started
+2025-08-23 03:48:19,883 - features.productivity - INFO - Reminder thread started
+2025-08-23 03:48:19,887 - __main__ - INFO - Feature managers initialized
+2025-08-23 03:48:19,888 - __main__ - INFO - Event handlers configured
+2025-08-23 03:48:19,888 - __main__ - INFO - Starting Telegram Userbot...
+2025-08-23 03:48:19,889 - telethon.network.mtprotosender - INFO - Connecting to 91.108.56.145:443/TcpFull...
+2025-08-23 03:48:19,930 - telethon.network.mtprotosender - INFO - Connection to 91.108.56.145:443/TcpFull complete!
+2025-08-23 03:48:20,254 - __main__ - INFO - Logged in as: Sahan (@Trex510)
+2025-08-23 03:48:20,255 - __main__ - INFO - Checking for missed messages...
+2025-08-23 03:48:21,207 - __main__ - INFO - No missed messages found
+2025-08-23 03:48:21,222 - __main__ - INFO - Userbot started successfully!
+2025-08-23 03:48:31,726 - __main__ - INFO - Spam analysis for message '/help': {'is_spam': False, 'spam_score': 0.0, 'keywords_found': [], 'action_taken': 'none', 'user_id': 8135067244, 'chat_id': 1214506912, 'message': '/help'}
+2025-08-23 03:48:31,768 - __main__ - INFO - Command received: /help with args: []
+2025-08-23 03:48:36,363 - __main__ - INFO - Spam analysis for message 'Hii': {'is_spam': False, 'spam_score': 0.0, 'keywords_found': [], 'action_taken': 'none', 'user_id': 8135067244, 'chat_id': 1214506912, 'message': 'Hii'}
+2025-08-23 03:48:47,561 - __main__ - INFO - Spam analysis for message 'Free': {'is_spam': True, 'spam_score': 2.5, 'keywords_found': ['free (suspicious)'], 'action_taken': 'warn', 'user_id': 1214506912, 'chat_id': 1214506912, 'message': 'Free'}
+2025-08-23 03:48:47,561 - __main__ - WARNING - SPAM DETECTED! Score: 2.5, Keywords: ['free (suspicious)']
+2025-08-23 03:48:47,562 - __main__ - WARNING - Spam detected from user 1214506912: {'is_spam': True, 'spam_score': 2.5, 'keywords_found': ['free (suspicious)'], 'action_taken': 'warn', 'user_id': 1214506912, 'chat_id': 1214506912, 'message': 'Free'}
+2025-08-23 03:48:47,588 - features.spam_detection - WARNING - User 1214506912 has 1 spam violations in 300s window
+2025-08-23 03:48:47,604 - features.psychological_warfare - INFO - Psychological attack on user 1214506912: general_spam (level 0)
+2025-08-23 03:49:05,656 - __main__ - INFO - Spam analysis for message 'Free': {'is_spam': True, 'spam_score': 2.5, 'keywords_found': ['free (suspicious)'], 'action_taken': 'warn', 'user_id': 1214506912, 'chat_id': 1214506912, 'message': 'Free'}
+2025-08-23 03:49:05,656 - __main__ - WARNING - SPAM DETECTED! Score: 2.5, Keywords: ['free (suspicious)']
+2025-08-23 03:49:05,657 - __main__ - WARNING - Spam detected from user 1214506912: {'is_spam': True, 'spam_score': 2.5, 'keywords_found': ['free (suspicious)'], 'action_taken': 'warn', 'user_id': 1214506912, 'chat_id': 1214506912, 'message': 'Free'}
+2025-08-23 03:49:05,679 - features.spam_detection - WARNING - User 1214506912 has 2 spam violations in 300s window
+2025-08-23 03:49:05,680 - features.psychological_warfare - INFO - Psychological attack on user 1214506912: general_spam (level 0)
+2025-08-23 03:49:21,181 - __main__ - INFO - Spam analysis for message 'Free': {'is_spam': True, 'spam_score': 2.5, 'keywords_found': ['free (suspicious)'], 'action_taken': 'warn', 'user_id': 1214506912, 'chat_id': 1214506912, 'message': 'Free'}
+2025-08-23 03:49:21,182 - __main__ - WARNING - SPAM DETECTED! Score: 2.5, Keywords: ['free (suspicious)']
+2025-08-23 03:49:21,182 - __main__ - WARNING - Spam detected from user 1214506912: {'is_spam': True, 'spam_score': 2.5, 'keywords_found': ['free (suspicious)'], 'action_taken': 'warn', 'user_id': 1214506912, 'chat_id': 1214506912, 'message': 'Free'}
+2025-08-23 03:49:21,205 - features.spam_detection - WARNING - User 1214506912 has 3 spam violations in 300s window
+2025-08-23 03:49:21,205 - __main__ - WARNING - Auto-blocking continuous spammer 1214506912 after 3 violations
+2025-08-23 04:02:27,556 - __main__ - INFO - Database initialized successfully
+2025-08-23 04:02:27,559 - __main__ - INFO - Telegram client initialized
+2025-08-23 04:02:27,560 - features.privacy_security - INFO - Auto-delete thread started
+2025-08-23 04:02:27,573 - features.productivity - INFO - Reminder thread started
+2025-08-23 04:02:27,589 - __main__ - INFO - Feature managers initialized
+2025-08-23 04:02:27,589 - __main__ - INFO - Event handlers configured
+2025-08-23 04:02:27,590 - __main__ - INFO - Starting Telegram Userbot...
+2025-08-23 04:02:27,590 - telethon.network.mtprotosender - INFO - Connecting to 91.108.56.145:443/TcpFull...
+2025-08-23 04:02:27,651 - telethon.network.mtprotosender - INFO - Connection to 91.108.56.145:443/TcpFull complete!
+2025-08-23 04:02:28,085 - __main__ - INFO - Logged in as: Sahan (@Trex510)
+2025-08-23 04:02:28,086 - __main__ - INFO - Checking for missed messages...
+2025-08-23 04:02:29,193 - __main__ - INFO - No missed messages found
+2025-08-23 04:02:29,208 - __main__ - INFO - Userbot started successfully!
+2025-08-23 04:03:12,711 - __main__ - INFO - Spam analysis for message 'Free': {'is_spam': True, 'spam_score': 2.5, 'keywords_found': ['free (suspicious)'], 'action_taken': 'warn', 'user_id': 1214506912, 'chat_id': 1214506912, 'message': 'Free'}
+2025-08-23 04:03:12,711 - __main__ - WARNING - SPAM DETECTED! Score: 2.5, Keywords: ['free (suspicious)']
+2025-08-23 04:03:12,711 - __main__ - WARNING - Spam detected from user 1214506912: {'is_spam': True, 'spam_score': 2.5, 'keywords_found': ['free (suspicious)'], 'action_taken': 'warn', 'user_id': 1214506912, 'chat_id': 1214506912, 'message': 'Free'}
+2025-08-23 04:03:12,737 - features.spam_detection - WARNING - User 1214506912 has 1 spam violations in 300s window
+2025-08-23 04:03:12,738 - __main__ - ERROR - Error handling spam message: 'NoneType' object has no attribute 'username'
+2025-08-23 04:16:35,954 - __main__ - INFO - Database initialized successfully
+2025-08-23 04:16:35,956 - __main__ - INFO - Telegram client initialized
+2025-08-23 04:16:35,958 - features.privacy_security - INFO - Auto-delete thread started
+2025-08-23 04:16:35,978 - features.productivity - INFO - Reminder thread started
+2025-08-23 04:16:35,985 - __main__ - INFO - Feature managers initialized
+2025-08-23 04:16:35,985 - __main__ - INFO - Event handlers configured
+2025-08-23 04:16:35,986 - __main__ - INFO - Starting Telegram Userbot...
+2025-08-23 04:16:35,986 - telethon.network.mtprotosender - INFO - Connecting to 91.108.56.145:443/TcpFull...
+2025-08-23 04:16:36,048 - telethon.network.mtprotosender - INFO - Connection to 91.108.56.145:443/TcpFull complete!
+2025-08-23 04:16:36,475 - __main__ - INFO - Logged in as: Sahan (@Trex510)
+2025-08-23 04:16:36,476 - __main__ - INFO - Checking for missed messages...
+2025-08-23 04:16:36,805 - __main__ - INFO - Spam analysis for message 'Free': {'is_spam': True, 'spam_score': 2.5, 'keywords_found': ['free (suspicious)'], 'action_taken': 'warn', 'user_id': 1214506912, 'chat_id': 1214506912, 'message': 'Free'}
+2025-08-23 04:16:36,806 - __main__ - WARNING - SPAM DETECTED! Score: 2.5, Keywords: ['free (suspicious)']
+2025-08-23 04:16:36,806 - __main__ - WARNING - Spam detected from user 1214506912: {'is_spam': True, 'spam_score': 2.5, 'keywords_found': ['free (suspicious)'], 'action_taken': 'warn', 'user_id': 1214506912, 'chat_id': 1214506912, 'message': 'Free'}
+2025-08-23 04:16:36,885 - features.spam_detection - WARNING - User 1214506912 has 1 spam violations in 300s window
+2025-08-23 04:16:36,926 - features.psychological_warfare - INFO - Loaded 1 terminated users from database
+2025-08-23 04:16:36,926 - features.psychological_warfare - INFO - Initializing advanced psychological warfare features
+2025-08-23 04:16:36,927 - features.psychological_warfare - INFO - Psychological attack on user 1214506912: general_spam (level 0, threat: elevated)
+2025-08-23 04:16:57,598 - __main__ - INFO - Processed 1 missed messages while offline
+2025-08-23 04:16:57,779 - __main__ - INFO - Userbot started successfully!
+2025-08-23 04:17:18,958 - __main__ - INFO - Spam analysis for message 'Free work from home bitcoin': {'is_spam': True, 'spam_score': 9.0, 'keywords_found': ['bitcoin (money)', 'free (suspicious)', 'work from home (suspicious)', 'bitcoin (crypto_scam)'], 'action_taken': 'block', 'user_id': 1214506912, 'chat_id': 1214506912, 'message': 'Free work from home bitcoin'}
+2025-08-23 04:17:18,958 - __main__ - WARNING - SPAM DETECTED! Score: 9.0, Keywords: ['bitcoin (money)', 'free (suspicious)', 'work from home (suspicious)', 'bitcoin (crypto_scam)']
+2025-08-23 04:17:18,958 - __main__ - WARNING - Spam detected from user 1214506912: {'is_spam': True, 'spam_score': 9.0, 'keywords_found': ['bitcoin (money)', 'free (suspicious)', 'work from home (suspicious)', 'bitcoin (crypto_scam)'], 'action_taken': 'block', 'user_id': 1214506912, 'chat_id': 1214506912, 'message': 'Free work from home bitcoin'}
+2025-08-23 04:17:19,077 - features.privacy_security - WARNING - Auto-restricted user 1214506912 in chat 1214506912: Spam detected
+2025-08-23 04:17:28,607 - telethon.client.updates - INFO - Got difference for account updates
+2025-08-23 04:20:39,689 - __main__ - INFO - Spam analysis for message 'Fuck': {'is_spam': False, 'spam_score': 0.0, 'keywords_found': [], 'action_taken': 'none', 'user_id': 1214506912, 'chat_id': 1214506912, 'message': 'Fuck'}
+2025-08-23 04:20:45,514 - __main__ - INFO - Spam analysis for message 'Hii': {'is_spam': False, 'spam_score': 0.0, 'keywords_found': [], 'action_taken': 'none', 'user_id': 1214506912, 'chat_id': 1214506912, 'message': 'Hii'}
+2025-08-23 04:20:48,580 - __main__ - INFO - Spam analysis for message 'Hii': {'is_spam': False, 'spam_score': 0.0, 'keywords_found': [], 'action_taken': 'none', 'user_id': 1214506912, 'chat_id': 1214506912, 'message': 'Hii'}
+2025-08-23 04:20:53,621 - __main__ - INFO - Spam analysis for message 'Good morning': {'is_spam': False, 'spam_score': 0.0, 'keywords_found': [], 'action_taken': 'none', 'user_id': 1214506912, 'chat_id': 1214506912, 'message': 'Good morning'}
+2025-08-23 04:41:05,760 - __main__ - INFO - Database initialized successfully
+2025-08-23 04:41:05,765 - __main__ - INFO - Telegram client initialized
+2025-08-23 04:41:05,766 - features.privacy_security - INFO - Auto-delete thread started
+2025-08-23 04:41:05,785 - features.productivity - INFO - Reminder thread started
+2025-08-23 04:41:05,788 - __main__ - INFO - Feature managers initialized
+2025-08-23 04:41:05,788 - __main__ - INFO - Event handlers configured
+2025-08-23 04:41:05,789 - __main__ - INFO - Starting Telegram Userbot...
+2025-08-23 04:41:05,789 - telethon.network.mtprotosender - INFO - Connecting to 91.108.56.145:443/TcpFull...
+2025-08-23 04:41:05,831 - telethon.network.mtprotosender - INFO - Connection to 91.108.56.145:443/TcpFull complete!
+2025-08-23 04:41:06,139 - __main__ - INFO - Logged in as: Sahan (@Trex510)
+2025-08-23 04:41:06,139 - __main__ - INFO - Checking for missed messages...
+2025-08-23 04:41:06,446 - __main__ - INFO - Spam analysis for message 'Good morning': {'is_spam': False, 'spam_score': 0.0, 'keywords_found': [], 'action_taken': 'none', 'user_id': 1214506912, 'chat_id': 1214506912, 'message': 'Good morning'}
+2025-08-23 04:41:06,775 - __main__ - INFO - Spam analysis for message 'Hii': {'is_spam': False, 'spam_score': 0.0, 'keywords_found': [], 'action_taken': 'none', 'user_id': 1214506912, 'chat_id': 1214506912, 'message': 'Hii'}
+2025-08-23 04:41:07,086 - __main__ - INFO - Spam analysis for message 'Hello': {'is_spam': False, 'spam_score': 0.0, 'keywords_found': [], 'action_taken': 'none', 'user_id': 1214506912, 'chat_id': 1214506912, 'message': 'Hello'}
+2025-08-23 04:41:07,923 - __main__ - INFO - Processed 3 missed messages while offline
+2025-08-23 04:41:08,056 - __main__ - INFO - Userbot started successfully!
+2025-08-23 04:56:06,180 - telethon.client.updates - INFO - Got difference for account updates
+2025-08-23 05:07:54,141 - __main__ - INFO - Spam analysis for message 'Free': {'is_spam': True, 'spam_score': 2.5, 'keywords_found': ['free (suspicious)'], 'action_taken': 'warn', 'user_id': 1214506912, 'chat_id': 1214506912, 'message': 'Free'}
+2025-08-23 05:07:54,142 - __main__ - WARNING - SPAM DETECTED! Score: 2.5, Keywords: ['free (suspicious)']
+2025-08-23 05:07:54,142 - __main__ - WARNING - Spam detected from user 1214506912: {'is_spam': True, 'spam_score': 2.5, 'keywords_found': ['free (suspicious)'], 'action_taken': 'warn', 'user_id': 1214506912, 'chat_id': 1214506912, 'message': 'Free'}
+2025-08-23 05:07:54,189 - features.spam_detection - WARNING - User 1214506912 has 1 spam violations in 300s window
+2025-08-23 05:07:54,191 - __main__ - ERROR - Error handling spam message: 'NoneType' object has no attribute 'username'

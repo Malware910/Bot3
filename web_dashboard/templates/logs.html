@@ -1,0 +1,583 @@
+{% extends "base.html" %}
+
+{% block title %}System Logs - Telegram Userbot{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 col-md-12">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center flex-wrap">
+                <div>
+                    <i class="fas fa-list me-2"></i>System Logs
+                </div>
+                <div class="d-flex gap-2 mt-2 mt-md-0">
+                    <button class="btn btn-sm btn-outline-primary" onclick="refreshLogs()">
+                        <i class="fas fa-sync-alt"></i>
+                        <span class="d-none d-sm-inline ms-1">Refresh</span>
+                    </button>
+                    <button class="btn btn-sm btn-outline-danger" onclick="clearLogs()">
+                        <i class="fas fa-trash"></i>
+                        <span class="d-none d-sm-inline ms-1">Clear</span>
+                    </button>
+                    <button class="btn btn-sm btn-outline-success" onclick="exportLogs()">
+                        <i class="fas fa-download"></i>
+                        <span class="d-none d-sm-inline ms-1">Export</span>
+                    </button>
+                </div>
+            </div>
+            <div class="card-body">
+                <!-- Log Filters -->
+                <div class="row mb-3">
+                    <div class="col-lg-3 col-md-6 col-sm-6 mb-2">
+                        <select class="form-select" id="logLevel">
+                            <option value="">All Levels</option>
+                            <option value="DEBUG">Debug</option>
+                            <option value="INFO">Info</option>
+                            <option value="WARNING">Warning</option>
+                            <option value="ERROR">Error</option>
+                        </select>
+                    </div>
+                    <div class="col-lg-3 col-md-6 col-sm-6 mb-2">
+                        <select class="form-select" id="logSource">
+                            <option value="">All Sources</option>
+                            <option value="userbot">Userbot</option>
+                            <option value="spam_detection">Spam Detection</option>
+                            <option value="web_dashboard">Web Dashboard</option>
+                            <option value="system">System</option>
+                        </select>
+                    </div>
+                    <div class="col-lg-3 col-md-6 col-sm-6 mb-2">
+                        <input type="date" class="form-control" id="logDate" placeholder="Filter by date">
+                    </div>
+                    <div class="col-lg-3 col-md-6 col-sm-6 mb-2">
+                        <input type="text" class="form-control" id="logSearch" placeholder="Search logs...">
+                    </div>
+                </div>
+
+                <!-- Logs Display -->
+                <div class="logs-container" id="logsContainer">
+                    {% if logs %}
+                        {% for log in logs %}
+                        <div class="log-entry {{ log.level.lower() }}" data-level="{{ log.level }}" data-source="{{ log.source }}" data-date="{{ log.timestamp.split(' ')[0] }}">
+                            <div class="log-header d-flex justify-content-between align-items-start flex-wrap">
+                                <div class="log-info">
+                                    <span class="badge bg-{{ 'danger' if log.level == 'ERROR' else 'warning' if log.level == 'WARNING' else 'info' if log.level == 'INFO' else 'secondary' }}">
+                                        {{ log.level }}
+                                    </span>
+                                    <span class="log-source">{{ log.source }}</span>
+                                    <span class="log-timestamp">{{ log.timestamp }}</span>
+                                </div>
+                                <div class="log-actions d-none d-md-block">
+                                    <button class="btn btn-sm btn-outline-primary" onclick="copyLog('{{ log.id }}')" title="Copy">
+                                        <i class="fas fa-copy"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-info" onclick="viewLogDetails('{{ log.id }}')" title="Details">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="log-message">
+                                {{ log.message }}
+                            </div>
+                            {% if log.details %}
+                            <div class="log-details mt-2">
+                                <details>
+                                    <summary class="text-muted">Show Details</summary>
+                                    <pre class="mt-2">{{ log.details }}</pre>
+                                </details>
+                            </div>
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="text-center text-muted py-4">
+                            <i class="fas fa-file-alt fa-3x mb-3"></i>
+                            <p>No logs found</p>
+                        </div>
+                    {% endif %}
+                </div>
+
+                <!-- Load More Button -->
+                {% if logs|length >= 50 %}
+                <div class="text-center mt-3">
+                    <button class="btn btn-outline-primary" onclick="loadMoreLogs()">
+                        <i class="fas fa-plus me-2"></i>Load More Logs
+                    </button>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Log Statistics Sidebar -->
+    <div class="col-lg-4 col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-chart-bar me-2"></i>Log Statistics
+            </div>
+            <div class="card-body">
+                <div class="log-stats">
+                    <div class="stat-item d-flex justify-content-between align-items-center mb-3">
+                        <span>Total Logs:</span>
+                        <span class="badge bg-primary">{{ logs|length }}</span>
+                    </div>
+                    <div class="stat-item d-flex justify-content-between align-items-center mb-3">
+                        <span>Errors:</span>
+                        <span class="badge bg-danger">{{ logs|selectattr('level', 'equalto', 'ERROR')|list|length }}</span>
+                    </div>
+                    <div class="stat-item d-flex justify-content-between align-items-center mb-3">
+                        <span>Warnings:</span>
+                        <span class="badge bg-warning">{{ logs|selectattr('level', 'equalto', 'WARNING')|list|length }}</span>
+                    </div>
+                    <div class="stat-item d-flex justify-content-between align-items-center mb-3">
+                        <span>Info:</span>
+                        <span class="badge bg-info">{{ logs|selectattr('level', 'equalto', 'INFO')|list|length }}</span>
+                    </div>
+                    <div class="stat-item d-flex justify-content-between align-items-center mb-3">
+                        <span>Debug:</span>
+                        <span class="badge bg-secondary">{{ logs|selectattr('level', 'equalto', 'DEBUG')|list|length }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="card mt-3">
+            <div class="card-header">
+                <i class="fas fa-tools me-2"></i>Quick Actions
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <button class="btn btn-outline-warning" onclick="downloadErrorLogs()">
+                        <i class="fas fa-exclamation-triangle me-2"></i>Download Error Logs
+                    </button>
+                    <button class="btn btn-outline-info" onclick="viewLogAnalytics()">
+                        <i class="fas fa-chart-line me-2"></i>View Analytics
+                    </button>
+                    <button class="btn btn-outline-success" onclick="setLogAlerts()">
+                        <i class="fas fa-bell me-2"></i>Set Log Alerts
+                    </button>
+                    <button class="btn btn-outline-primary" onclick="configureLogging()">
+                        <i class="fas fa-cog me-2"></i>Configure Logging
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Errors -->
+        <div class="card mt-3">
+            <div class="card-header">
+                <i class="fas fa-exclamation-circle me-2"></i>Recent Errors
+            </div>
+            <div class="card-body">
+                <div class="recent-errors">
+                    {% set error_logs = logs|selectattr('level', 'equalto', 'ERROR')|list %}
+                    {% if error_logs %}
+                        {% for log in error_logs[:5] %}
+                        <div class="error-item d-flex align-items-start mb-2">
+                            <i class="fas fa-circle text-danger me-2 mt-1"></i>
+                            <div class="flex-grow-1">
+                                <div class="fw-bold">{{ log.message[:50] }}{% if log.message|length > 50 %}...{% endif %}</div>
+                                <small class="text-muted">{{ log.timestamp }}</small>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <p class="text-muted">No recent errors</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Log Details Modal -->
+<div class="modal fade" id="logModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Log Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="logModalBody">
+                <!-- Content will be loaded dynamically -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" onclick="copyLogDetails()">Copy</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .logs-container {
+        max-height: 600px;
+        overflow-y: auto;
+        border: 1px solid #e9ecef;
+        border-radius: 8px;
+        padding: 10px;
+    }
+
+    .log-entry {
+        padding: 15px;
+        margin-bottom: 10px;
+        border-radius: 8px;
+        border-left: 4px solid #007bff;
+        background-color: #f8f9fa;
+        transition: all 0.3s ease;
+    }
+
+    .log-entry:hover {
+        background-color: #e9ecef;
+        transform: translateX(2px);
+    }
+
+    .log-entry.error {
+        border-left-color: #dc3545;
+        background-color: #f8d7da;
+    }
+
+    .log-entry.warning {
+        border-left-color: #ffc107;
+        background-color: #fff3cd;
+    }
+
+    .log-entry.info {
+        border-left-color: #17a2b8;
+        background-color: #d1ecf1;
+    }
+
+    .log-entry.debug {
+        border-left-color: #6c757d;
+        background-color: #e2e3e5;
+    }
+
+    .log-header {
+        margin-bottom: 8px;
+    }
+
+    .log-info {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .log-source {
+        font-weight: 600;
+        color: #495057;
+    }
+
+    .log-timestamp {
+        color: #6c757d;
+        font-size: 0.9rem;
+    }
+
+    .log-message {
+        font-family: 'Courier New', monospace;
+        font-size: 0.9rem;
+        line-height: 1.4;
+    }
+
+    .log-details pre {
+        background-color: #f8f9fa;
+        border: 1px solid #e9ecef;
+        border-radius: 4px;
+        padding: 10px;
+        font-size: 0.8rem;
+        overflow-x: auto;
+    }
+
+    .stat-item {
+        padding: 8px 0;
+        border-bottom: 1px solid #e9ecef;
+    }
+
+    .stat-item:last-child {
+        border-bottom: none;
+    }
+
+    .error-item {
+        padding: 8px 0;
+        border-bottom: 1px solid #e9ecef;
+    }
+
+    .error-item:last-child {
+        border-bottom: none;
+    }
+
+    .recent-errors {
+        max-height: 200px;
+        overflow-y: auto;
+    }
+
+    /* Mobile responsive improvements */
+    @media (max-width: 768px) {
+        .logs-container {
+            max-height: 400px;
+        }
+
+        .log-entry {
+            padding: 12px;
+            margin-bottom: 8px;
+        }
+
+        .log-info {
+            gap: 8px;
+        }
+
+        .log-source {
+            font-size: 0.9rem;
+        }
+
+        .log-timestamp {
+            font-size: 0.8rem;
+        }
+
+        .log-message {
+            font-size: 0.85rem;
+        }
+
+        .recent-errors {
+            max-height: 150px;
+        }
+
+        .modal-dialog {
+            margin: 10px;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .logs-container {
+            max-height: 300px;
+        }
+
+        .log-entry {
+            padding: 10px;
+            margin-bottom: 6px;
+        }
+
+        .log-info {
+            gap: 6px;
+        }
+
+        .log-source {
+            font-size: 0.85rem;
+        }
+
+        .log-timestamp {
+            font-size: 0.75rem;
+        }
+
+        .log-message {
+            font-size: 0.8rem;
+        }
+
+        .recent-errors {
+            max-height: 120px;
+        }
+    }
+
+    /* Custom scrollbar for logs container */
+    .logs-container::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .logs-container::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 10px;
+    }
+
+    .logs-container::-webkit-scrollbar-thumb {
+        background: #007bff;
+        border-radius: 10px;
+    }
+
+    .logs-container::-webkit-scrollbar-thumb:hover {
+        background: #0056b3;
+    }
+</style>
+
+<script>
+    let currentLogId = null;
+
+    // Filter logs
+    document.getElementById('logLevel').addEventListener('change', filterLogs);
+    document.getElementById('logSource').addEventListener('change', filterLogs);
+    document.getElementById('logDate').addEventListener('change', filterLogs);
+    document.getElementById('logSearch').addEventListener('input', filterLogs);
+
+    function filterLogs() {
+        const level = document.getElementById('logLevel').value;
+        const source = document.getElementById('logSource').value;
+        const date = document.getElementById('logDate').value;
+        const search = document.getElementById('logSearch').value.toLowerCase();
+
+        const logEntries = document.querySelectorAll('.log-entry');
+        
+        logEntries.forEach(entry => {
+            let show = true;
+            
+            // Filter by level
+            if (level && entry.dataset.level !== level) {
+                show = false;
+            }
+            
+            // Filter by source
+            if (source && entry.dataset.source !== source) {
+                show = false;
+            }
+            
+            // Filter by date
+            if (date && entry.dataset.date !== date) {
+                show = false;
+            }
+            
+            // Filter by search
+            if (search) {
+                const message = entry.querySelector('.log-message').textContent.toLowerCase();
+                if (!message.includes(search)) {
+                    show = false;
+                }
+            }
+            
+            entry.style.display = show ? 'block' : 'none';
+        });
+    }
+
+    function refreshLogs() {
+        location.reload();
+    }
+
+    function clearLogs() {
+        if (confirm('Are you sure you want to clear all logs? This action cannot be undone.')) {
+            // Implement clear functionality
+            alert('Clear functionality will be implemented soon!');
+        }
+    }
+
+    function exportLogs() {
+        // Implement export functionality
+        alert('Export functionality will be implemented soon!');
+    }
+
+    function loadMoreLogs() {
+        // Implement load more functionality
+        alert('Load more functionality will be implemented soon!');
+    }
+
+    function copyLog(logId) {
+        const logEntry = document.querySelector(`[data-log-id="${logId}"]`);
+        const message = logEntry.querySelector('.log-message').textContent;
+        
+        navigator.clipboard.writeText(message).then(() => {
+            showToast('Log copied to clipboard', 'success');
+        }).catch(() => {
+            showToast('Failed to copy log', 'error');
+        });
+    }
+
+    function viewLogDetails(logId) {
+        currentLogId = logId;
+        
+        const modalBody = document.getElementById('logModalBody');
+        modalBody.innerHTML = `
+            <div class="text-center">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <p class="mt-2">Loading log details...</p>
+            </div>
+        `;
+        
+        const modal = new bootstrap.Modal(document.getElementById('logModal'));
+        modal.show();
+        
+        // Simulate loading log details
+        setTimeout(() => {
+            modalBody.innerHTML = `
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>Log Information</h6>
+                        <p><strong>Log ID:</strong> ${logId}</p>
+                        <p><strong>Level:</strong> <span class="badge bg-danger">ERROR</span></p>
+                        <p><strong>Source:</strong> userbot</p>
+                        <p><strong>Timestamp:</strong> ${new Date().toLocaleString()}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>System Information</h6>
+                        <p><strong>Process ID:</strong> 12345</p>
+                        <p><strong>Thread:</strong> MainThread</p>
+                        <p><strong>Memory Usage:</strong> 45.2 MB</p>
+                        <p><strong>CPU Usage:</strong> 2.3%</p>
+                    </div>
+                </div>
+                <hr>
+                <div class="row">
+                    <div class="col-12">
+                        <h6>Log Message</h6>
+                        <div class="alert alert-danger">
+                            This is the detailed error message that was logged...
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12">
+                        <h6>Stack Trace</h6>
+                        <pre class="bg-light p-3 rounded">Traceback (most recent call last):
+  File "main.py", line 123, in main
+    result = some_function()
+  File "utils/helper.py", line 45, in helper_function
+    raise Exception("Something went wrong")
+Exception: Something went wrong</pre>
+                    </div>
+                </div>
+            `;
+        }, 1000);
+    }
+
+    function copyLogDetails() {
+        if (currentLogId) {
+            // Implement copy log details functionality
+            alert('Copy log details functionality will be implemented soon!');
+        }
+    }
+
+    function downloadErrorLogs() {
+        // Implement download error logs functionality
+        alert('Download error logs functionality will be implemented soon!');
+    }
+
+    function viewLogAnalytics() {
+        // Implement view analytics functionality
+        alert('View analytics functionality will be implemented soon!');
+    }
+
+    function setLogAlerts() {
+        // Implement set alerts functionality
+        alert('Set alerts functionality will be implemented soon!');
+    }
+
+    function configureLogging() {
+        // Implement configure logging functionality
+        alert('Configure logging functionality will be implemented soon!');
+    }
+
+    function showToast(message, type) {
+        const toast = document.createElement('div');
+        toast.className = `alert alert-${type} alert-dismissible fade show position-fixed`;
+        toast.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+        toast.innerHTML = `
+            ${message}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        `;
+        
+        document.body.appendChild(toast);
+        
+        setTimeout(() => {
+            toast.remove();
+        }, 3000);
+    }
+</script>
+{% endblock %}

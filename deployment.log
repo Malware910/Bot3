@@ -1,0 +1,5 @@
+2025-08-23 04:58:44,575 - INFO - Failed to load SSL library: <class 'OSError'> (no library called "ssl" found)
+2025-08-23 04:58:44,577 - INFO - cryptg module not installed and libssl not found, falling back to (slower) Python encryption
+2025-08-23 04:58:46,635 - ERROR - Missing packages: ['python-dotenv']
+2025-08-23 04:58:46,678 - INFO - Installing missing packages...
+2025-08-23 04:58:51,395 - ERROR - Failed to install dependencies

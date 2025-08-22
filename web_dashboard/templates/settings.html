@@ -1,0 +1,456 @@
+{% extends "base.html" %}
+
+{% block title %}Settings - Telegram Userbot{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-cog me-2"></i>Userbot Settings
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('update_settings') }}">
+                    <div class="row">
+                        <!-- Privacy & Security Settings -->
+                        <div class="col-lg-6 col-md-12">
+                            <h5 class="mb-3"><i class="fas fa-shield-alt me-2"></i>Privacy & Security</h5>
+                            
+                            <div class="mb-3">
+                                <label for="auto_delete_delay" class="form-label">Auto-Delete Delay (minutes)</label>
+                                <input type="number" class="form-control" id="auto_delete_delay" name="auto_delete_delay" 
+                                       value="{{ settings.auto_delete_delay }}" min="1" max="1440">
+                                <small class="text-muted">Messages will be auto-deleted after this time</small>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="ghost_mode" name="ghost_mode" 
+                                           {% if settings.ghost_mode %}checked{% endif %}>
+                                    <label class="form-check-label" for="ghost_mode">
+                                        Ghost Mode
+                                    </label>
+                                </div>
+                                <small class="text-muted">Hide typing and seen indicators</small>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="stealth_save" name="stealth_save" 
+                                           {% if settings.stealth_save %}checked{% endif %}>
+                                    <label class="form-check-label" for="stealth_save">
+                                        Stealth Save
+                                    </label>
+                                </div>
+                                <small class="text-muted">Save media without forwarding indicators</small>
+                            </div>
+                        </div>
+                        
+                        <!-- AFK Settings -->
+                        <div class="col-lg-6 col-md-12">
+                            <h5 class="mb-3"><i class="fas fa-moon me-2"></i>AFK Mode</h5>
+                            
+                            <div class="mb-3">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="afk_enabled" name="afk_enabled" 
+                                           {% if settings.afk_enabled %}checked{% endif %}>
+                                    <label class="form-check-label" for="afk_enabled">
+                                        Enable AFK Mode
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="afk_message" class="form-label">AFK Message</label>
+                                <textarea class="form-control" id="afk_message" name="afk_message" rows="3">{{ settings.afk_message }}</textarea>
+                                <small class="text-muted">Message to send when AFK mode is active</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <hr>
+                    
+                    <div class="row">
+                        <!-- Spam Detection Settings -->
+                        <div class="col-lg-6 col-md-12">
+                            <h5 class="mb-3"><i class="fas fa-filter me-2"></i>Spam Detection</h5>
+                            
+                            <div class="mb-3">
+                                <label for="spam_score_threshold" class="form-label">Spam Score Threshold</label>
+                                <input type="range" class="form-range" id="spam_score_threshold" name="spam_score_threshold" 
+                                       min="0.1" max="1.0" step="0.1" value="{{ settings.spam_score_threshold }}">
+                                <div class="d-flex justify-content-between">
+                                    <small>0.1 (Sensitive)</small>
+                                    <small id="threshold_value">{{ settings.spam_score_threshold }}</small>
+                                    <small>1.0 (Strict)</small>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="rate_limit_messages" class="form-label">Rate Limit Messages</label>
+                                <input type="number" class="form-control" id="rate_limit_messages" name="rate_limit_messages" 
+                                       value="{{ settings.rate_limit_messages }}" min="1" max="100">
+                                <small class="text-muted">Max messages per time window</small>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="rate_limit_window" class="form-label">Rate Limit Window (seconds)</label>
+                                <input type="number" class="form-control" id="rate_limit_window" name="rate_limit_window" 
+                                       value="{{ settings.rate_limit_window }}" min="10" max="3600">
+                                <small class="text-muted">Time window for rate limiting</small>
+                            </div>
+                        </div>
+                        
+                        <!-- Auto-Response Settings -->
+                        <div class="col-lg-6 col-md-12">
+                            <h5 class="mb-3"><i class="fas fa-reply me-2"></i>Auto-Response</h5>
+                            
+                            <div class="mb-3">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="auto_response_enabled" name="auto_response_enabled" 
+                                           {% if settings.auto_response_enabled %}checked{% endif %}>
+                                    <label class="form-check-label" for="auto_response_enabled">
+                                        Enable Auto-Response
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="response_delay" class="form-label">Response Delay (seconds)</label>
+                                <input type="number" class="form-control" id="response_delay" name="response_delay" 
+                                       value="{{ settings.response_delay }}" min="1" max="60">
+                                <small class="text-muted">Delay before sending auto-response</small>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="max_auto_responses" class="form-label">Max Auto-Responses</label>
+                                <input type="number" class="form-control" id="max_auto_responses" name="max_auto_responses" 
+                                       value="{{ settings.max_auto_responses }}" min="1" max="10">
+                                <small class="text-muted">Maximum auto-responses per user</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <hr>
+                    
+                    <div class="row">
+                        <!-- AI Assistant Settings -->
+                        <div class="col-lg-6 col-md-12">
+                            <h5 class="mb-3"><i class="fas fa-brain me-2"></i>AI Assistant</h5>
+                            
+                            <div class="mb-3">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="ai_enabled" name="ai_enabled" 
+                                           {% if settings.ai_enabled %}checked{% endif %}>
+                                    <label class="form-check-label" for="ai_enabled">
+                                        Enable AI Assistant
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="ai_personality" class="form-label">AI Personality</label>
+                                <select class="form-select" id="ai_personality" name="ai_personality">
+                                    <option value="friendly" {% if settings.ai_personality == 'friendly' %}selected{% endif %}>Friendly</option>
+                                    <option value="professional" {% if settings.ai_personality == 'professional' %}selected{% endif %}>Professional</option>
+                                    <option value="casual" {% if settings.ai_personality == 'casual' %}selected{% endif %}>Casual</option>
+                                    <option value="humorous" {% if settings.ai_personality == 'humorous' %}selected{% endif %}>Humorous</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <!-- Gaming Settings -->
+                        <div class="col-lg-6 col-md-12">
+                            <h5 class="mb-3"><i class="fas fa-gamepad me-2"></i>Gaming System</h5>
+                            
+                            <div class="mb-3">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="gaming_enabled" name="gaming_enabled" 
+                                           {% if settings.gaming_enabled %}checked{% endif %}>
+                                    <label class="form-check-label" for="gaming_enabled">
+                                        Enable Gaming System
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="max_games_per_user" class="form-label">Max Games Per User</label>
+                                <input type="number" class="form-control" id="max_games_per_user" name="max_games_per_user" 
+                                       value="{{ settings.max_games_per_user }}" min="1" max="5">
+                                <small class="text-muted">Maximum concurrent games per user</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <hr>
+                    
+                    <div class="row">
+                        <!-- Weather Settings -->
+                        <div class="col-lg-6 col-md-12">
+                            <h5 class="mb-3"><i class="fas fa-cloud-sun me-2"></i>Weather Integration</h5>
+                            
+                            <div class="mb-3">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="weather_enabled" name="weather_enabled" 
+                                           {% if settings.weather_enabled %}checked{% endif %}>
+                                    <label class="form-check-label" for="weather_enabled">
+                                        Enable Weather Integration
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="default_location" class="form-label">Default Location</label>
+                                <input type="text" class="form-control" id="default_location" name="default_location" 
+                                       value="{{ settings.default_location }}" placeholder="City, Country">
+                                <small class="text-muted">Default location for weather queries</small>
+                            </div>
+                        </div>
+                        
+                        <!-- System Settings -->
+                        <div class="col-lg-6 col-md-12">
+                            <h5 class="mb-3"><i class="fas fa-server me-2"></i>System</h5>
+                            
+                            <div class="mb-3">
+                                <label for="log_level" class="form-label">Log Level</label>
+                                <select class="form-select" id="log_level" name="log_level">
+                                    <option value="DEBUG" {% if settings.log_level == 'DEBUG' %}selected{% endif %}>Debug</option>
+                                    <option value="INFO" {% if settings.log_level == 'INFO' %}selected{% endif %}>Info</option>
+                                    <option value="WARNING" {% if settings.log_level == 'WARNING' %}selected{% endif %}>Warning</option>
+                                    <option value="ERROR" {% if settings.log_level == 'ERROR' %}selected{% endif %}>Error</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="max_log_size" class="form-label">Max Log Size (MB)</label>
+                                <input type="number" class="form-control" id="max_log_size" name="max_log_size" 
+                                       value="{{ settings.max_log_size }}" min="1" max="1000">
+                                <small class="text-muted">Maximum log file size before rotation</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <hr>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <button type="button" class="btn btn-secondary" onclick="resetSettings()">
+                            <i class="fas fa-undo me-2"></i>Reset to Defaults
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-2"></i>Save Settings
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Quick Actions Sidebar -->
+    <div class="col-lg-4 col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-tools me-2"></i>Quick Actions
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <button class="btn btn-outline-primary" onclick="exportSettings()">
+                        <i class="fas fa-download me-2"></i>Export Settings
+                    </button>
+                    <button class="btn btn-outline-success" onclick="importSettings()">
+                        <i class="fas fa-upload me-2"></i>Import Settings
+                    </button>
+                    <button class="btn btn-outline-info" onclick="backupSettings()">
+                        <i class="fas fa-cloud-upload-alt me-2"></i>Backup to Cloud
+                    </button>
+                    <button class="btn btn-outline-warning" onclick="testSettings()">
+                        <i class="fas fa-vial me-2"></i>Test Settings
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Summary -->
+        <div class="card mt-3">
+            <div class="card-header">
+                <i class="fas fa-info-circle me-2"></i>Settings Summary
+            </div>
+            <div class="card-body">
+                <div class="settings-summary">
+                    <div class="setting-item d-flex justify-content-between align-items-center mb-2">
+                        <span>Ghost Mode:</span>
+                        <span class="badge bg-{{ 'success' if settings.ghost_mode else 'secondary' }}">
+                            {{ 'Enabled' if settings.ghost_mode else 'Disabled' }}
+                        </span>
+                    </div>
+                    <div class="setting-item d-flex justify-content-between align-items-center mb-2">
+                        <span>AFK Mode:</span>
+                        <span class="badge bg-{{ 'success' if settings.afk_enabled else 'secondary' }}">
+                            {{ 'Enabled' if settings.afk_enabled else 'Disabled' }}
+                        </span>
+                    </div>
+                    <div class="setting-item d-flex justify-content-between align-items-center mb-2">
+                        <span>Auto-Response:</span>
+                        <span class="badge bg-{{ 'success' if settings.auto_response_enabled else 'secondary' }}">
+                            {{ 'Enabled' if settings.auto_response_enabled else 'Disabled' }}
+                        </span>
+                    </div>
+                    <div class="setting-item d-flex justify-content-between align-items-center mb-2">
+                        <span>AI Assistant:</span>
+                        <span class="badge bg-{{ 'success' if settings.ai_enabled else 'secondary' }}">
+                            {{ 'Enabled' if settings.ai_enabled else 'Disabled' }}
+                        </span>
+                    </div>
+                    <div class="setting-item d-flex justify-content-between align-items-center mb-2">
+                        <span>Gaming System:</span>
+                        <span class="badge bg-{{ 'success' if settings.gaming_enabled else 'secondary' }}">
+                            {{ 'Enabled' if settings.gaming_enabled else 'Disabled' }}
+                        </span>
+                    </div>
+                    <div class="setting-item d-flex justify-content-between align-items-center mb-2">
+                        <span>Weather Integration:</span>
+                        <span class="badge bg-{{ 'success' if settings.weather_enabled else 'secondary' }}">
+                            {{ 'Enabled' if settings.weather_enabled else 'Disabled' }}
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Changes -->
+        <div class="card mt-3">
+            <div class="card-header">
+                <i class="fas fa-history me-2"></i>Recent Changes
+            </div>
+            <div class="card-body">
+                <div class="changes-list">
+                    <div class="change-item d-flex align-items-start mb-2">
+                        <i class="fas fa-circle text-success me-2 mt-1"></i>
+                        <div class="flex-grow-1">
+                            <div class="fw-bold">AI Assistant enabled</div>
+                            <small class="text-muted">2 hours ago</small>
+                        </div>
+                    </div>
+                    <div class="change-item d-flex align-items-start mb-2">
+                        <i class="fas fa-circle text-warning me-2 mt-1"></i>
+                        <div class="flex-grow-1">
+                            <div class="fw-bold">Spam threshold adjusted</div>
+                            <small class="text-muted">1 day ago</small>
+                        </div>
+                    </div>
+                    <div class="change-item d-flex align-items-start mb-2">
+                        <i class="fas fa-circle text-info me-2 mt-1"></i>
+                        <div class="flex-grow-1">
+                            <div class="fw-bold">Weather integration added</div>
+                            <small class="text-muted">3 days ago</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .setting-item {
+        padding: 8px 0;
+        border-bottom: 1px solid #e9ecef;
+    }
+    
+    .setting-item:last-child {
+        border-bottom: none;
+    }
+    
+    .changes-list {
+        max-height: 200px;
+        overflow-y: auto;
+    }
+    
+    .change-item {
+        padding: 8px 0;
+        border-bottom: 1px solid #e9ecef;
+    }
+    
+    .change-item:last-child {
+        border-bottom: none;
+    }
+    
+    /* Mobile responsive improvements */
+    @media (max-width: 768px) {
+        .card-body {
+            padding: 1rem;
+        }
+        
+        .form-label {
+            font-size: 0.9rem;
+        }
+        
+        .form-control, .form-select {
+            font-size: 0.9rem;
+        }
+        
+        .btn {
+            font-size: 0.9rem;
+        }
+        
+        .changes-list {
+            max-height: 150px;
+        }
+    }
+    
+    @media (max-width: 576px) {
+        .card-body {
+            padding: 0.75rem;
+        }
+        
+        .form-label {
+            font-size: 0.85rem;
+        }
+        
+        .form-control, .form-select {
+            font-size: 0.85rem;
+        }
+        
+        .btn {
+            font-size: 0.85rem;
+        }
+        
+        .changes-list {
+            max-height: 120px;
+        }
+    }
+</style>
+
+<script>
+    // Update threshold value display
+    document.getElementById('spam_score_threshold').addEventListener('input', function() {
+        document.getElementById('threshold_value').textContent = this.value;
+    });
+
+    function resetSettings() {
+        if (confirm('Are you sure you want to reset all settings to their default values? This action cannot be undone.')) {
+            // Implement reset functionality
+            alert('Reset functionality will be implemented soon!');
+        }
+    }
+
+    function exportSettings() {
+        // Implement export functionality
+        alert('Export functionality will be implemented soon!');
+    }
+
+    function importSettings() {
+        // Implement import functionality
+        alert('Import functionality will be implemented soon!');
+    }
+
+    function backupSettings() {
+        // Implement backup functionality
+        alert('Backup functionality will be implemented soon!');
+    }
+
+    function testSettings() {
+        // Implement test functionality
+        alert('Test functionality will be implemented soon!');
+    }
+</script>
+{% endblock %}
