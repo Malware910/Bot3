@@ -38,37 +38,151 @@ class AIAssistant:
                 "Hello! 👋 How can I help you today?",
                 "Hi there! 😊 What would you like to do?",
                 "Greetings! 🤖 I'm here to assist you.",
-                "Hey! ✨ Ready to help with anything you need."
+                "Hey! ✨ Ready to help with anything you need.",
+                "Hello! 🌟 How may I be of service?",
+                "Hi! 🎉 Great to see you! What can I do for you?",
+                "Hey there! 🚀 Ready to tackle some tasks together?",
+                "Hello! 💫 I'm your personal assistant, how can I help?"
             ],
             'farewell': [
                 "See you later! 👋 Take care!",
                 "Goodbye! 😊 Have a great day!",
                 "Until next time! 🤖 Stay awesome!",
-                "Bye! ✨ Don't hesitate to ask if you need help!"
+                "Bye! ✨ Don't hesitate to ask if you need help!",
+                "Take care! 🌟 Looking forward to our next chat!",
+                "See you soon! 💫 Have a great time!",
+                "Farewell! 🎉 Until we meet again!",
+                "Take it easy! 🤗 Come back anytime!"
             ],
             'confused': [
                 "I'm not quite sure what you mean. 🤔 Could you rephrase that?",
                 "Hmm, I didn't understand that. 😅 Can you explain differently?",
                 "I'm a bit confused. 🤖 Could you clarify what you need?",
-                "Not sure I follow. 🤷‍♂️ Mind explaining in another way?"
+                "Not sure I follow. 🤷‍♂️ Mind explaining in another way?",
+                "I'm puzzled. 🤔 Could you give me more context?",
+                "That went over my head. 😅 Can you break it down?",
+                "I'm lost. 🤖 Could you help me understand?",
+                "Not clear to me. 🤷‍♂️ Can you elaborate?"
             ],
             'thinking': [
                 "Let me think about that... 🤔",
                 "Processing your request... ⚙️",
                 "Analyzing the situation... 🔍",
-                "Working on it... 💭"
+                "Working on it... 💭",
+                "Crunching the numbers... 🧮",
+                "Evaluating options... 📊",
+                "Computing solution... 💻",
+                "Brainstorming ideas... 💡"
             ],
             'success': [
                 "Perfect! ✅ All done!",
                 "Excellent! 🎉 Task completed successfully!",
                 "Great! ✨ Everything is working as expected!",
-                "Awesome! 🚀 Mission accomplished!"
+                "Awesome! 🚀 Mission accomplished!",
+                "Fantastic! 🌟 Operation successful!",
+                "Brilliant! 💫 Job well done!",
+                "Outstanding! 🎯 Task completed!",
+                "Superb! 🏆 Everything is perfect!"
             ],
             'error': [
                 "Oops! 😅 Something went wrong. Let me try again.",
                 "Uh-oh! 🤖 There was an issue. Can you try again?",
                 "Sorry! 😔 I encountered an error. Let's fix this.",
-                "Darn! 😤 Something didn't work. Let me help you troubleshoot."
+                "Darn! 😤 Something didn't work. Let me help you troubleshoot.",
+                "Yikes! 😱 There's a glitch. Let me figure this out.",
+                "Oh no! 😰 Something's not working. Let me investigate.",
+                "Bummer! 😞 There was a problem. Let me fix it.",
+                "Argh! 😤 Technical difficulties. Let me resolve this."
+            ],
+            'encouragement': [
+                "You've got this! 💪 Every step forward is progress!",
+                "Believe in yourself! 🌟 You're capable of amazing things!",
+                "Keep going! 🚀 Your future self will thank you!",
+                "You're stronger than you think! 💫 Don't give up!",
+                "Success is just around the corner! 🎯 Keep pushing!",
+                "You're doing great! ✨ Every challenge makes you stronger!",
+                "Stay focused! 🎯 Your goals are within reach!",
+                "You're unstoppable! 💪 Keep that momentum going!"
+            ],
+            'celebration': [
+                "Congratulations! 🎉 That's fantastic news!",
+                "Well done! 👏 You deserve this success!",
+                "Bravo! 🌟 Amazing achievement!",
+                "Congratulations! 🎊 You did it!",
+                "Excellent! ✨ You should be proud!",
+                "Fantastic! 🚀 Keep up the great work!",
+                "Amazing! 💫 You're absolutely crushing it!",
+                "Congratulations! 🎯 You've earned this!"
+            ],
+            'comfort': [
+                "I'm here for you! 🤗 Things will get better!",
+                "Sending you virtual hugs! 💕 You're not alone!",
+                "It's okay to feel this way. 🌟 Brighter days are ahead!",
+                "I'm here for you! 💫 You're stronger than you know!",
+                "Hang in there! 🤗 This too shall pass!",
+                "You're not alone! 💕 Better times are coming!",
+                "I believe in you! 🌟 You'll get through this!",
+                "Sending positive vibes! ✨ You've got this!"
+            ],
+            'motivation': [
+                "Let's make today amazing! 🌟 What's your goal?",
+                "Time to crush your goals! 💪 What's the plan?",
+                "Ready to be unstoppable? 🚀 Let's do this!",
+                "Today is your day! ✨ What will you accomplish?",
+                "Let's turn dreams into reality! 💫 What's next?",
+                "Time to shine! 🌟 What's your focus today?",
+                "Let's make things happen! 🚀 What's your priority?",
+                "Ready to conquer the world? 💪 Let's start!"
+            ],
+            'humor': [
+                "Why don't scientists trust atoms? Because they make up everything! 😄",
+                "What do you call a fake noodle? An impasta! 🍝",
+                "Why did the scarecrow win an award? He was outstanding in his field! 🌾",
+                "What do you call a bear with no teeth? A gummy bear! 🐻",
+                "Why don't eggs tell jokes? They'd crack each other up! 🥚",
+                "What do you call a dinosaur that crashes his car? Tyrannosaurus wrecks! 🦖",
+                "Why did the math book look so sad? Because it had too many problems! 📚",
+                "What do you call a fish wearing a bowtie? So-fish-ticated! 🐟"
+            ],
+            'wisdom': [
+                "The only way to do great work is to love what you do. 💫",
+                "Success is not final, failure is not fatal. 🌟",
+                "The journey of a thousand miles begins with one step. 🚶‍♂️",
+                "What you get by achieving your goals is not as important as what you become. 🎯",
+                "The future belongs to those who believe in the beauty of their dreams. ✨",
+                "Don't watch the clock; do what it does. Keep going. ⏰",
+                "The only limit to our realization of tomorrow is our doubts of today. 🌅",
+                "Believe you can and you're halfway there. 💪"
+            ],
+            'productivity': [
+                "Let's get organized! 📋 What's your priority today?",
+                "Time to boost productivity! ⚡ What's your focus?",
+                "Let's make every minute count! ⏰ What's the plan?",
+                "Ready to be super productive? 🚀 Let's tackle this!",
+                "Time to crush your to-do list! 📝 What's first?",
+                "Let's maximize your efficiency! 💪 What's your goal?",
+                "Ready to get things done? ✨ What's your priority?",
+                "Let's make today count! 🎯 What will you accomplish?"
+            ],
+            'learning': [
+                "Knowledge is power! 📚 What are you learning today?",
+                "Every day is a chance to learn something new! 🧠",
+                "Let's expand your mind! 📖 What interests you?",
+                "Learning never stops! 🎓 What's your focus?",
+                "Ready to grow? 🌱 What will you discover today?",
+                "Let's explore new ideas! 💡 What's on your mind?",
+                "Time to learn and grow! 📚 What's your curiosity?",
+                "Let's feed your brain! 🧠 What will you learn?"
+            ],
+            'creativity': [
+                "Let's unleash your creativity! 🎨 What inspires you?",
+                "Time to think outside the box! 💭 What's your idea?",
+                "Let's create something amazing! ✨ What's your vision?",
+                "Ready to innovate? 💡 What will you create?",
+                "Let's explore your imagination! 🌈 What's possible?",
+                "Time to be creative! 🎭 What's your inspiration?",
+                "Let's make something beautiful! 🎨 What's your passion?",
+                "Ready to create magic? ✨ What's your dream?"
             ]
         }
         
@@ -133,39 +247,116 @@ class AIAssistant:
         }
 
     def get_time_based_greeting(self) -> str:
-        """Get greeting based on current time"""
+        """Get time-based greeting"""
         hour = datetime.now().hour
         
         if 5 <= hour < 12:
-            return self.context_responses['time_based']['morning']
+            return random.choice([
+                "Good morning! ☀️ Rise and shine! How can I help you today?",
+                "Morning! 🌅 Hope you have a fantastic day ahead! What's on your agenda?",
+                "Good morning! 🌟 Ready to conquer the day? Let's make it amazing!",
+                "Morning! ✨ Let's make today productive and wonderful!"
+            ])
         elif 12 <= hour < 17:
-            return self.context_responses['time_based']['afternoon']
+            return random.choice([
+                "Good afternoon! 🌤️ How's your day going so far?",
+                "Afternoon! 🌅 Hope you're having a productive day!",
+                "Good afternoon! 🌟 How can I assist you this afternoon?",
+                "Afternoon! ✨ Let's keep the momentum going!"
+            ])
         elif 17 <= hour < 22:
-            return self.context_responses['time_based']['evening']
+            return random.choice([
+                "Good evening! 🌆 How was your day?",
+                "Evening! 🌅 Hope you had a productive day!",
+                "Good evening! 🌟 Time to wind down? How can I help?",
+                "Evening! ✨ How's everything going?"
+            ])
         else:
-            return self.context_responses['time_based']['night']
+            return random.choice([
+                "Good night! 🌙 Still up? How can I help you?",
+                "Late night! 🌙 Burning the midnight oil?",
+                "Good night! 🌟 Can't sleep? I'm here to help!",
+                "Night! ✨ What's keeping you up?"
+            ])
+
+    def get_time_based_response(self, time_of_day: str) -> str:
+        """Get time-based contextual response"""
+        if time_of_day == 'morning':
+            return random.choice([
+                "Good morning! ☀️ Perfect time to start fresh and tackle your goals!",
+                "Morning! 🌅 Let's make today count! What's your priority?",
+                "Good morning! 🌟 Ready to be productive? Let's get organized!",
+                "Morning! ✨ Time to shine and make things happen!"
+            ])
+        elif time_of_day == 'afternoon':
+            return random.choice([
+                "Afternoon! 🌤️ How's your day progressing? Need a productivity boost?",
+                "Good afternoon! 🌅 Perfect time to review and plan!",
+                "Afternoon! 🌟 Let's keep the momentum going!",
+                "Good afternoon! ✨ Time to check in on your goals!"
+            ])
+        elif time_of_day == 'evening':
+            return random.choice([
+                "Evening! 🌆 Time to reflect on your day! How did it go?",
+                "Good evening! 🌅 Perfect time to plan for tomorrow!",
+                "Evening! 🌟 Let's wind down and prepare for tomorrow!",
+                "Good evening! ✨ Time to relax and recharge!"
+            ])
+        elif time_of_day == 'night':
+            return random.choice([
+                "Night! 🌙 Time to rest and recharge for tomorrow!",
+                "Good night! 🌙 Sweet dreams and rest well!",
+                "Night! 🌟 Tomorrow is a new day with new opportunities!",
+                "Good night! ✨ Rest well and wake up refreshed!"
+            ])
+        return None
 
     def analyze_user_mood(self, message_text: str) -> str:
         """Analyze user mood from message text"""
         message_lower = message_text.lower()
         
-        happy_words = ['happy', 'great', 'awesome', 'excellent', 'wonderful', 'amazing', 'love', 'like', 'good']
-        sad_words = ['sad', 'bad', 'terrible', 'awful', 'hate', 'dislike', 'upset', 'angry', 'frustrated']
-        stressed_words = ['stress', 'busy', 'overwhelmed', 'tired', 'exhausted', 'worried', 'anxious']
-        
+        # Happy/Positive indicators
+        happy_words = ['happy', 'joy', 'excited', 'great', 'awesome', 'fantastic', 'wonderful', 'amazing', 'love', '❤️', '😊', '😄', '🎉', '✨']
         if any(word in message_lower for word in happy_words):
             return 'happy'
-        elif any(word in message_lower for word in sad_words):
+        
+        # Sad/Negative indicators
+        sad_words = ['sad', 'depressed', 'unhappy', 'down', 'blue', 'melancholy', 'sorrow', '😢', '😭', '😔', '💔']
+        if any(word in message_lower for word in sad_words):
             return 'sad'
-        elif any(word in message_lower for word in stressed_words):
-            return 'stressed'
-        else:
-            return 'neutral'
+        
+        # Angry indicators
+        angry_words = ['angry', 'mad', 'furious', 'irritated', 'annoyed', 'frustrated', '😤', '😠', '😡', '🤬']
+        if any(word in message_lower for word in angry_words):
+            return 'angry'
+        
+        # Tired indicators
+        tired_words = ['tired', 'exhausted', 'sleepy', 'fatigued', 'drained', 'worn out', '😴', '💤', '😪']
+        if any(word in message_lower for word in tired_words):
+            return 'tired'
+        
+        # Motivated indicators
+        motivated_words = ['motivated', 'inspired', 'energetic', 'ready', 'excited', 'pumped', '💪', '🚀', '🔥']
+        if any(word in message_lower for word in motivated_words):
+            return 'motivated'
+        
+        return 'neutral'
 
     def get_context_response(self, context_type: str, context_value: str) -> str:
         """Get context-aware response"""
-        if context_type in self.context_responses and context_value in self.context_responses[context_type]:
-            return self.context_responses[context_type][context_value]
+        if context_type == 'time_based':
+            return self.get_time_based_response(context_value)
+        elif context_type == 'mood_based':
+            if context_value in ['happy', 'excited', 'joyful']:
+                return random.choice(self.response_templates['celebration'])
+            elif context_value in ['sad', 'depressed', 'melancholy']:
+                return random.choice(self.response_templates['comfort'])
+            elif context_value in ['angry', 'frustrated', 'irritated']:
+                return random.choice(self.response_templates['comfort'])
+            elif context_value in ['tired', 'exhausted', 'sleepy']:
+                return random.choice(self.response_templates['comfort'])
+            elif context_value in ['motivated', 'inspired', 'energetic']:
+                return random.choice(self.response_templates['motivation'])
         return ""
 
     def generate_smart_response(self, message_text: str, user_id: int, context: Dict = None) -> str:
@@ -176,14 +367,14 @@ class AIAssistant:
         mood = self.analyze_user_mood(message_text)
         
         # Check for greetings
-        if any(word in message_lower for word in ['hello', 'hi', 'hey', 'greetings']):
+        if any(word in message_lower for word in ['hello', 'hi', 'hey', 'greetings', 'sup', 'yo']):
             if self.automation_rules['time_based_responses']:
                 return self.get_time_based_greeting()
             else:
                 return random.choice(self.response_templates['greeting'])
         
         # Check for farewells
-        if any(word in message_lower for word in ['bye', 'goodbye', 'see you', 'later']):
+        if any(word in message_lower for word in ['bye', 'goodbye', 'see you', 'later', 'take care', 'farewell']):
             return random.choice(self.response_templates['farewell'])
         
         # Check for questions
@@ -194,11 +385,81 @@ class AIAssistant:
         if message_text.startswith('/'):
             return self.handle_command(message_text, user_id, context)
         
+        # Check for emotional states and provide appropriate responses
+        if any(word in message_lower for word in ['sad', 'depressed', 'unhappy', 'down', 'blue', 'melancholy']):
+            return random.choice(self.response_templates['comfort'])
+        
+        if any(word in message_lower for word in ['angry', 'mad', 'furious', 'irritated', 'annoyed', 'frustrated']):
+            return random.choice(self.response_templates['comfort'])
+        
+        if any(word in message_lower for word in ['tired', 'exhausted', 'sleepy', 'fatigued', 'drained']):
+            return random.choice(self.response_templates['comfort'])
+        
+        if any(word in message_lower for word in ['congrats', 'congratulations', 'well done', 'bravo', 'excellent']):
+            return random.choice(self.response_templates['celebration'])
+        
+        if any(word in message_lower for word in ['motivate', 'inspiration', 'encourage', 'boost']):
+            return random.choice(self.response_templates['motivation'])
+        
+        if any(word in message_lower for word in ['joke', 'funny', 'humor', 'laugh', 'comedy']):
+            return random.choice(self.response_templates['humor'])
+        
+        if any(word in message_lower for word in ['work', 'job', 'office', 'busy', 'meeting', 'project']):
+            return random.choice(self.response_templates['productivity'])
+        
+        if any(word in message_lower for word in ['study', 'exam', 'test', 'homework', 'learning', 'education']):
+            return random.choice(self.response_templates['learning'])
+        
+        if any(word in message_lower for word in ['creative', 'art', 'design', 'imagine', 'create']):
+            return random.choice(self.response_templates['creativity'])
+        
+        if any(word in message_lower for word in ['hungry', 'food', 'eat', 'meal', 'dinner', 'lunch']):
+            return "Time for some delicious food! 🍕 What are you craving? I can help you find recipes or suggest restaurants!"
+        
+        if any(word in message_lower for word in ['music', 'song', 'playlist', 'artist', 'band']):
+            return "Music time! 🎵 What's your favorite genre? I can help you discover new artists or create playlists!"
+        
+        if any(word in message_lower for word in ['movie', 'film', 'cinema', 'watch', 'entertainment']):
+            return "Movie time! 🎬 What genre do you like? I can recommend films or help you find what to watch!"
+        
+        if any(word in message_lower for word in ['book', 'read', 'novel', 'story', 'literature']):
+            return "Reading time! 📚 What's your favorite book? I can recommend new reads or discuss literature!"
+        
+        if any(word in message_lower for word in ['travel', 'trip', 'vacation', 'holiday', 'journey']):
+            return "Adventure time! ✈️ Where would you love to go? I can help you plan trips or explore destinations!"
+        
+        if any(word in message_lower for word in ['weather', 'temperature', 'hot', 'cold', 'rain', 'sunny']):
+            return "Want to know the weather? Try /weather [location] for current conditions and forecasts! 🌤️"
+        
+        if any(word in message_lower for word in ['time', 'clock', 'hour', 'minute']):
+            return "Need the current time? I can help you with that! ⏰ Just let me know what timezone you're in!"
+        
+        if any(word in message_lower for word in ['date', 'today', 'calendar', 'day']):
+            return "Need today's date? I can help you with that! 📅 What format would you prefer?"
+        
+        if any(word in message_lower for word in ['love', 'heart', '❤️', '💕', '💖']):
+            return "Aww, that's sweet! 💕 You're amazing too! I'm here to help make your day better!"
+        
+        if any(word in message_lower for word in ['miss', 'missing', 'can\'t wait', 'wish']):
+            return "I miss you too! 💕 I'm always here when you need me. Let's catch up soon!"
+        
+        if any(word in message_lower for word in ['sorry', 'apologize', 'apologies', 'my bad']):
+            return "No worries! 😊 We all make mistakes. What can I help you with?"
+        
+        if any(word in message_lower for word in ['thanks', 'thank you', 'thx', 'ty', 'appreciate']):
+            return random.choice(self.response_templates['success']) # Changed from 'thanks' to 'success'
+        
         # Mood-based response
         if mood != 'neutral' and self.automation_rules['mood_tracking']:
             mood_response = self.get_context_response('mood_based', mood)
             if mood_response:
                 return mood_response
+        
+        # Context-aware response based on time of day
+        if context and 'time_of_day' in context:
+            time_response = self.get_context_response('time_based', context['time_of_day'])
+            if time_response:
+                return time_response
         
         # Generate contextual response
         if context and self.automation_rules['context_aware']:
@@ -206,7 +467,7 @@ class AIAssistant:
             if context_response:
                 return context_response
         
-        # Default response
+        # Default response with variety
         return self.generate_default_response(message_text, user_id)
 
     def handle_question(self, question: str, user_id: int, context: Dict = None) -> str:
@@ -375,34 +636,67 @@ I'm designed to be helpful, friendly, and context-aware! 😊
         return random.choice(jokes)
 
     def generate_contextual_response(self, message_text: str, context: Dict) -> str:
-        """Generate response based on context"""
-        # Check for time context
-        if 'time_of_day' in context:
-            time_response = self.get_context_response('time_based', context['time_of_day'])
-            if time_response:
-                return time_response
+        """Generate contextual response based on conversation history and context"""
+        # Check for repeated topics
+        if 'recent_messages' in context:
+            recent_topics = self.extract_topics(context['recent_messages'])
+            if recent_topics:
+                # If user keeps talking about the same topic, provide deeper engagement
+                if len(recent_topics) == 1:
+                    topic = recent_topics[0]
+                    if topic == 'work':
+                        return random.choice(self.response_templates['productivity'])
+                    elif topic == 'study':
+                        return random.choice(self.response_templates['learning'])
+                    elif topic == 'creative':
+                        return random.choice(self.response_templates['creativity'])
         
-        # Check for activity context
-        if 'activity' in context:
-            activity_response = self.get_context_response('activity_based', context['activity'])
-            if activity_response:
-                return activity_response
+        # Check for user preferences
+        if 'user_preferences' in context:
+            preferences = context['user_preferences']
+            if 'favorite_topics' in preferences:
+                for topic in preferences['favorite_topics']:
+                    if topic.lower() in message_text.lower():
+                        return f"I know you love talking about {topic}! Tell me more! 😊"
         
-        return ""
+        return None
 
     def generate_default_response(self, message_text: str, user_id: int) -> str:
         """Generate default response when no specific pattern is matched"""
-        responses = [
-            "That's interesting! Tell me more about that. 🤔",
-            "I see what you mean. How can I help you with that? 😊",
-            "Thanks for sharing! Is there anything specific you'd like to discuss? 💭",
-            "I'm here to help! What would you like to do next? ✨",
-            "That sounds great! Let me know if you need any assistance. 🚀",
-            "I appreciate you chatting with me! How can I be useful? 🤖",
-            "Interesting point! What's on your mind? 💡",
-            "I'm listening! What would you like to explore? 🎯"
-        ]
-        return random.choice(responses)
+        # Check message length for appropriate response
+        if len(message_text) < 10:
+            return random.choice([
+                "I see! 👀 Tell me more about that!",
+                "Interesting! 🤔 What's on your mind?",
+                "Got it! 👍 What else would you like to discuss?",
+                "I understand! 💭 How can I help you further?",
+                "Noted! 📝 What's next on your agenda?",
+                "Cool! 😎 What's your next move?",
+                "Alright! ✨ What should we tackle next?",
+                "Perfect! 🌟 What's your priority right now?"
+            ])
+        elif len(message_text) < 50:
+            return random.choice([
+                "That sounds interesting! 🤔 Tell me more about your thoughts on this.",
+                "I'm listening! 👂 What's your perspective on this?",
+                "That's a good point! 💡 How do you feel about it?",
+                "Interesting perspective! 🤓 What made you think about this?",
+                "I see what you mean! 👀 What's your take on this?",
+                "That's worth exploring! 🔍 What's your experience with this?",
+                "Good insight! 💭 How does this relate to your goals?",
+                "That's thoughtful! 🤔 What's your next step with this?"
+            ])
+        else:
+            return random.choice([
+                "That's quite detailed! 📝 I appreciate you sharing this with me. What's your main takeaway?",
+                "Thank you for sharing! 🤗 That's a lot to process. What's the key point you'd like to focus on?",
+                "I'm following along! 👂 This is comprehensive. What's your priority here?",
+                "That's thorough! 📊 I can see you've put thought into this. What's your next action?",
+                "Great explanation! 💡 I understand your perspective. What would you like to do next?",
+                "That's well thought out! 🧠 I see your reasoning. What's your plan moving forward?",
+                "Excellent detail! 📋 I appreciate the context. What's your immediate focus?",
+                "That's comprehensive! 📚 I understand the full picture. What's your next step?"
+            ])
 
     def update_user_context(self, user_id: int, message_text: str, response: str, context: Dict = None):
         """Update user context and conversation history"""

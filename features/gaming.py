@@ -137,6 +137,166 @@ class GamingManager:
             'What word do you associate with "friendship"?'
         ]
 
+        # Game responses and messages
+        self.game_responses = {
+            'rps': {
+                'win': [
+                    "🎉 **You won!** I chose {bot_choice}. Great job!",
+                    "🏆 **Victory!** I picked {bot_choice}. You're on fire!",
+                    "🎊 **Winner!** I went with {bot_choice}. Amazing!",
+                    "🌟 **You crushed it!** I chose {bot_choice}. Well played!",
+                    "💫 **Success!** I picked {bot_choice}. You're unstoppable!",
+                    "🚀 **You're the champion!** I chose {bot_choice}. Fantastic!"
+                ],
+                'lose': [
+                    "😅 **I won!** I chose {bot_choice}. Better luck next time!",
+                    "🤖 **Victory is mine!** I picked {bot_choice}. Try again!",
+                    "🎯 **I got you!** I went with {bot_choice}. Nice try!",
+                    "💪 **My win!** I chose {bot_choice}. Keep practicing!",
+                    "🔥 **I'm on fire!** I picked {bot_choice}. Good effort!",
+                    "⚡ **My victory!** I chose {bot_choice}. Don't give up!"
+                ],
+                'tie': [
+                    "🤝 **It's a tie!** We both chose {choice}. Let's go again!",
+                    "⚖️ **Draw!** We both picked {choice}. Rematch?",
+                    "🔄 **Tied up!** We both chose {choice}. One more round!",
+                    "🎭 **Even steven!** We both went with {choice}. Another try?",
+                    "🤜🤛 **Deadlock!** We both chose {choice}. Break the tie!",
+                    "⚔️ **Stalemate!** We both picked {choice}. Let's settle this!"
+                ]
+            },
+            'dice': {
+                'roll': [
+                    "🎲 **You rolled a {result}!** That's your number!",
+                    "🎯 **Dice result: {result}!** How's that for luck?",
+                    "🎪 **Your roll: {result}!** The dice have spoken!",
+                    "🎨 **Rolled a {result}!** That's your fate!",
+                    "🎭 **Dice says: {result}!** What do you think?",
+                    "🎪 **You got {result}!** The random gods favor you!"
+                ]
+            },
+            'guess': {
+                'too_high': [
+                    "📈 **Too high!** Try a lower number. You're getting warmer!",
+                    "⬆️ **Lower!** That's too high. Keep guessing!",
+                    "🔺 **Down!** Your guess is too high. Try again!",
+                    "📊 **High ball!** Go lower. You're close!",
+                    "🎯 **Too big!** Think smaller. You've got this!",
+                    "⬇️ **Lower number!** That's too high. Keep going!"
+                ],
+                'too_low': [
+                    "📉 **Too low!** Try a higher number. You're getting closer!",
+                    "⬇️ **Higher!** That's too low. Keep guessing!",
+                    "🔻 **Up!** Your guess is too low. Try again!",
+                    "📊 **Low ball!** Go higher. You're close!",
+                    "🎯 **Too small!** Think bigger. You've got this!",
+                    "⬆️ **Higher number!** That's too low. Keep going!"
+                ],
+                'correct': [
+                    "🎉 **BINGO!** You got it! The number was {number}. Amazing!",
+                    "🏆 **PERFECT!** You guessed {number} correctly! Fantastic!",
+                    "🎊 **WINNER!** You found the number {number}! Brilliant!",
+                    "🌟 **EXCELLENT!** You guessed {number} right! Outstanding!",
+                    "💫 **SUCCESS!** You got {number}! You're incredible!",
+                    "🚀 **CHAMPION!** You guessed {number} perfectly! Amazing!"
+                ],
+                'hint': [
+                    "💡 **Hint:** The number is between {min} and {max}.",
+                    "🔍 **Clue:** It's somewhere between {min} and {max}.",
+                    "💭 **Tip:** Think of a number between {min} and {max}.",
+                    "🎯 **Hint:** The answer is between {min} and {max}.",
+                    "💡 **Clue:** Look for a number from {min} to {max}.",
+                    "🔍 **Tip:** The number is in the {min}-{max} range."
+                ]
+            },
+            'word': {
+                'associations': [
+                    "�� **Word Association:** {word} makes me think of {association}",
+                    "🧠 **Brain Connection:** {word} → {association}",
+                    "🔗 **Linked Thought:** {word} connects to {association}",
+                    "💡 **Mental Jump:** {word} brings to mind {association}",
+                    "🎯 **Quick Think:** {word} → {association}",
+                    "⚡ **Instant Link:** {word} makes me think {association}"
+                ],
+                'challenge': [
+                    "🎯 **Challenge:** What does '{word}' make you think of?",
+                    "🧠 **Brain Teaser:** What's your first thought for '{word}'?",
+                    "💭 **Word Game:** What comes to mind when you hear '{word}'?",
+                    "🔍 **Mental Exercise:** What does '{word}' remind you of?",
+                    "🎪 **Quick Think:** What's your association with '{word}'?",
+                    "⚡ **Speed Round:** What does '{word}' mean to you?"
+                ]
+            },
+            'trivia': {
+                'question': [
+                    "🧠 **Trivia Time:** {question}",
+                    "🎯 **Brain Teaser:** {question}",
+                    "💡 **Knowledge Check:** {question}",
+                    "🎪 **Quiz Time:** {question}",
+                    "🔍 **Test Your Knowledge:** {question}",
+                    "⚡ **Quick Quiz:** {question}"
+                ],
+                'correct': [
+                    "🎉 **CORRECT!** {answer} is right! You're brilliant!",
+                    "🏆 **PERFECT!** {answer} is the answer! Amazing knowledge!",
+                    "🎊 **RIGHT!** {answer} is correct! You're a genius!",
+                    "🌟 **EXCELLENT!** {answer} is the right answer! Outstanding!",
+                    "💫 **SUCCESS!** {answer} is correct! You're incredible!",
+                    "🚀 **CHAMPION!** {answer} is right! You're unstoppable!"
+                ],
+                'incorrect': [
+                    "😅 **Wrong!** The correct answer is: {correct_answer}",
+                    "🤖 **Not quite!** The right answer is: {correct_answer}",
+                    "🎯 **Close!** The correct answer is: {correct_answer}",
+                    "💡 **Good try!** The answer is: {correct_answer}",
+                    "🎪 **Nice attempt!** The correct answer is: {correct_answer}",
+                    "🔍 **Almost!** The right answer is: {correct_answer}"
+                ]
+            },
+            'hangman': {
+                'display': [
+                    "🎭 **Hangman:** Word: {display} | Lives: {lives} | Guessed: {guessed}",
+                    "🎪 **Word Game:** {display} | Lives: {lives} | Letters: {guessed}",
+                    "🎯 **Letter Guess:** {display} | Lives: {lives} | Used: {guessed}",
+                    "🎨 **Word Puzzle:** {display} | Lives: {lives} | Tried: {guessed}",
+                    "🎭 **Letter Game:** {display} | Lives: {lives} | Guessed: {guessed}",
+                    "🎪 **Word Challenge:** {display} | Lives: {lives} | Letters: {guessed}"
+                ],
+                'correct_guess': [
+                    "🎉 **Great guess!** '{letter}' is in the word!",
+                    "🏆 **Perfect!** '{letter}' is correct!",
+                    "🎊 **Excellent!** '{letter}' is in there!",
+                    "🌟 **Brilliant!** '{letter}' is right!",
+                    "💫 **Amazing!** '{letter}' is in the word!",
+                    "🚀 **Fantastic!** '{letter}' is correct!"
+                ],
+                'incorrect_guess': [
+                    "😅 **Wrong letter!** '{letter}' is not in the word.",
+                    "🤖 **Not there!** '{letter}' is incorrect.",
+                    "🎯 **Miss!** '{letter}' is not in the word.",
+                    "💡 **Try again!** '{letter}' is wrong.",
+                    "🎪 **Nope!** '{letter}' is not in there.",
+                    "🔍 **Incorrect!** '{letter}' is not the word."
+                ],
+                'win': [
+                    "🎉 **YOU WON!** You guessed '{word}' correctly! Amazing!",
+                    "🏆 **VICTORY!** You solved '{word}'! Fantastic!",
+                    "🎊 **SUCCESS!** You got '{word}'! Brilliant!",
+                    "🌟 **CHAMPION!** You guessed '{word}'! Outstanding!",
+                    "💫 **PERFECT!** You solved '{word}'! Incredible!",
+                    "🚀 **WINNER!** You got '{word}'! Unstoppable!"
+                ],
+                'lose': [
+                    "😅 **GAME OVER!** The word was '{word}'. Better luck next time!",
+                    "🤖 **YOU LOST!** The word was '{word}'. Try again!",
+                    "🎯 **DEFEAT!** The word was '{word}'. Keep practicing!",
+                    "💡 **GAME OVER!** The word was '{word}'. Don't give up!",
+                    "🎪 **LOSS!** The word was '{word}'. Try again!",
+                    "🔍 **FAILED!** The word was '{word}'. Keep trying!"
+                ]
+            }
+        }
+
     def get_available_games(self) -> Dict:
         """Get list of available games"""
         return self.games

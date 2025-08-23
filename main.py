@@ -369,14 +369,22 @@ class TelegramUserbot:
 • `/game_stats` - Show gaming statistics
 • `/end_game` - End current game
 
-**Weather:**
-• `/weather [location]` - Get current weather
-• `/weather_forecast <location> <days>` - Get weather forecast
-• `/weather_set <location>` - Set default location
-• `/weather_alerts [location]` - Get weather alerts
-• `/weather_tips [location]` - Get weather with tips
-• `/weather_cities` - Show supported cities
-• `/weather_compare <loc1> <loc2>` - Compare weather
+ **Weather:**
+ • `/weather [location]` - Get current weather
+ • `/weather_forecast <location> <days>` - Get weather forecast
+ • `/weather_set <location>` - Set default location
+ • `/weather_alerts [location]` - Get weather alerts
+ • `/weather_tips [location]` - Get weather with tips
+ • `/weather_cities` - Show supported cities
+ • `/weather_compare <loc1> <loc2>` - Compare weather
+ 
+ **Sri Lankan Weather:**
+ • `/weather_srilanka [city/village]` - Get Sri Lankan weather info
+ • `/weather_srilanka_cities` - List Western Province cities & villages
+ • `/weather_monsoon` - Get monsoon season information
+ • `/weather_festival [festival]` - Get festival weather guide
+ • `/weather_agriculture` - Get agricultural season info
+ • `/weather_tips_sl [type]` - Get Sri Lankan weather tips
 
 **Utility:**
 • `/clean <number>` - Delete last N messages
@@ -386,14 +394,18 @@ class TelegramUserbot:
 • `/check_missed` - Check for missed messages while offline
 • `/recovery_history` - Show offline recovery history
 
-**Examples:**
-• `/remind 10m Call boss`
-• `/note Meeting notes from today`
-• `/todo Buy groceries`
-• `/rps rock`
-• `/weather london`
-• `/guess 50`
-• `/ai_suggestions`
+ **Examples:**
+ • `/remind 10m Call boss`
+ • `/note Meeting notes from today`
+ • `/todo Buy groceries`
+ • `/rps rock`
+ • `/weather london`
+ • `/weather_srilanka colombo`
+ • `/weather_srilanka moratuwa`
+ • `/weather_monsoon`
+ • `/weather_festival vesak`
+ • `/guess 50`
+ • `/ai_suggestions`
                 """
                 await self.client.send_message(chat_id, help_text, parse_mode='markdown')
             
@@ -643,6 +655,43 @@ class TelegramUserbot:
                     response = "🌍 **Weather Comparison**\n\nUse: /weather_compare <location1> <location2>"
                 await self.client.send_message(chat_id, response, parse_mode='markdown')
             
+            # Sri Lankan Weather Commands
+            elif command == '/weather_srilanka':
+                if args:
+                    location = ' '.join(args)
+                    response = self.weather_manager.get_sri_lanka_weather(location)
+                else:
+                    response = self.weather_manager.get_sri_lanka_weather('colombo')
+                await self.client.send_message(chat_id, response, parse_mode='markdown')
+            
+            elif command == '/weather_srilanka_cities':
+                response = self.weather_manager.get_sri_lanka_cities_list()
+                await self.client.send_message(chat_id, response, parse_mode='markdown')
+            
+            elif command == '/weather_monsoon':
+                response = self.weather_manager.get_sri_lanka_monsoon_info()
+                await self.client.send_message(chat_id, response, parse_mode='markdown')
+            
+            elif command == '/weather_festival':
+                if args:
+                    festival = ' '.join(args)
+                    response = self.weather_manager.get_sri_lanka_festival_weather(festival)
+                else:
+                    response = self.weather_manager.get_sri_lanka_festival_weather()
+                await self.client.send_message(chat_id, response, parse_mode='markdown')
+            
+            elif command == '/weather_agriculture':
+                response = self.weather_manager.get_sri_lanka_agricultural_weather()
+                await self.client.send_message(chat_id, response, parse_mode='markdown')
+            
+            elif command == '/weather_tips_sl':
+                if args:
+                    weather_type = ' '.join(args)
+                    response = self.weather_manager.get_sri_lanka_weather_tips(weather_type)
+                else:
+                    response = self.weather_manager.get_sri_lanka_weather_tips()
+                await self.client.send_message(chat_id, response, parse_mode='markdown')
+            
             else:
                 await self.client.send_message(chat_id, "Unknown command. Use /help for available commands.")
                 
@@ -659,6 +708,11 @@ class TelegramUserbot:
             message_text = message.text
             chat_id = message.chat_id
             user_id = message.sender_id
+            
+            # Check if message is from the bot itself - skip auto-responses
+            if message.from_id == (await self.client.get_me()).id:
+                logger.debug("Skipping auto-response for message from bot itself")
+                return
             
             # First, try AI assistant for intelligent responses
             if self.ai_assistant:

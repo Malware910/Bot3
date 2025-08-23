@@ -33,6 +33,178 @@ class ProductivityManager:
         # Start reminder thread
         self._start_reminder_thread()
 
+        # Productivity responses and messages
+        self.productivity_responses = {
+            'reminder': {
+                'created': [
+                    "⏰ **Reminder Set!** I'll remind you about '{text}' in {duration}.",
+                    "🔔 **Reminder Created!** '{text}' scheduled for {duration} from now.",
+                    "📅 **Reminder Added!** I'll notify you about '{text}' in {duration}.",
+                    "⏰ **Scheduled!** Reminder set for '{text}' in {duration}.",
+                    "🔔 **Noted!** I'll remind you about '{text}' in {duration}.",
+                    "📅 **Reminder Set!** '{text}' scheduled for {duration} from now."
+                ],
+                'triggered': [
+                    "⏰ **REMINDER:** {text}",
+                    "🔔 **Time's up!** {text}",
+                    "📅 **Reminder:** {text}",
+                    "⏰ **Don't forget:** {text}",
+                    "🔔 **Reminder:** {text}",
+                    "📅 **Time to:** {text}"
+                ],
+                'list': [
+                    "📋 **Your Reminders:**\n{reminders}",
+                    "⏰ **Active Reminders:**\n{reminders}",
+                    "🔔 **Scheduled Reminders:**\n{reminders}",
+                    "📅 **Your Reminder List:**\n{reminders}",
+                    "⏰ **Pending Reminders:**\n{reminders}",
+                    "🔔 **Reminder Summary:**\n{reminders}"
+                ]
+            },
+            'note': {
+                'created': [
+                    "📝 **Note Saved!** '{title}' has been added to your notes.",
+                    "📋 **Note Created!** '{title}' is now in your collection.",
+                    "📄 **Note Added!** '{title}' has been saved successfully.",
+                    "📝 **Saved!** '{title}' is now in your notes.",
+                    "📋 **Note Stored!** '{title}' has been added to your collection.",
+                    "📄 **Note Created!** '{title}' saved successfully."
+                ],
+                'list': [
+                    "📋 **Your Notes:**\n{notes}",
+                    "📝 **Note Collection:**\n{notes}",
+                    "📄 **Your Notes:**\n{notes}",
+                    "📋 **Note Summary:**\n{notes}",
+                    "📝 **All Notes:**\n{notes}",
+                    "📄 **Note List:**\n{notes}"
+                ]
+            },
+            'todo': {
+                'created': [
+                    "✅ **Todo Added!** '{title}' is now on your list.",
+                    "📋 **Task Created!** '{title}' added to your todos.",
+                    "✅ **Todo Saved!** '{title}' is now in your task list.",
+                    "📋 **Task Added!** '{title}' is now on your todo list.",
+                    "✅ **Todo Created!** '{title}' added to your tasks.",
+                    "📋 **Task Saved!** '{title}' is now in your todos."
+                ],
+                'completed': [
+                    "🎉 **Task Completed!** '{title}' is done! Great job!",
+                    "✅ **Todo Finished!** '{title}' completed successfully!",
+                    "🏆 **Task Done!** '{title}' is now complete!",
+                    "🎊 **Todo Completed!** '{title}' finished! Excellent!",
+                    "✅ **Task Finished!** '{title}' is done! Well done!",
+                    "🎉 **Todo Done!** '{title}' completed! Fantastic!"
+                ],
+                'list': [
+                    "📋 **Your Todos:**\n{todos}",
+                    "✅ **Task List:**\n{todos}",
+                    "📋 **Todo Summary:**\n{todos}",
+                    "✅ **Your Tasks:**\n{todos}",
+                    "📋 **Todo Collection:**\n{todos}",
+                    "✅ **Task Overview:**\n{todos}"
+                ]
+            },
+            'stats': {
+                'summary': [
+                    "📊 **Productivity Summary:**\n{stats}",
+                    "📈 **Your Stats:**\n{stats}",
+                    "📊 **Progress Report:**\n{stats}",
+                    "📈 **Productivity Overview:**\n{stats}",
+                    "📊 **Your Progress:**\n{stats}",
+                    "📈 **Stats Summary:**\n{stats}"
+                ]
+            },
+            'organization': {
+                'category_created': [
+                    "📁 **Category Created!** '{name}' is now available for organization.",
+                    "🗂️ **Folder Added!** '{name}' created for better organization.",
+                    "📁 **Category Added!** '{name}' is ready for your items.",
+                    "🗂️ **Folder Created!** '{name}' added to your organization.",
+                    "📁 **Category Ready!** '{name}' is now available.",
+                    "🗂️ **Folder Set!** '{name}' created for organization."
+                ],
+                'item_moved': [
+                    "📁 **Item Moved!** '{item}' moved to '{category}'.",
+                    "🗂️ **Reorganized!** '{item}' is now in '{category}'.",
+                    "📁 **Relocated!** '{item}' moved to '{category}'.",
+                    "🗂️ **Sorted!** '{item}' is now in '{category}'.",
+                    "📁 **Moved!** '{item}' relocated to '{category}'.",
+                    "🗂️ **Organized!** '{item}' is now in '{category}'."
+                ]
+            },
+            'focus': {
+                'session_started': [
+                    "🎯 **Focus Session Started!** {duration} minutes of focused work.",
+                    "⏰ **Focus Mode Active!** {duration} minutes of productivity.",
+                    "🎯 **Deep Work Started!** {duration} minutes of concentration.",
+                    "⏰ **Focus Session:** {duration} minutes of dedicated work.",
+                    "🎯 **Productivity Mode:** {duration} minutes of focus.",
+                    "⏰ **Work Session:** {duration} minutes of concentrated effort."
+                ],
+                'session_completed': [
+                    "🎉 **Focus Session Complete!** Great work! Take a break.",
+                    "✅ **Session Finished!** Excellent productivity! Rest now.",
+                    "🎊 **Focus Complete!** Well done! Time to recharge.",
+                    "✅ **Session Done!** Great focus! Take a moment.",
+                    "🎉 **Work Complete!** Excellent session! Rest up.",
+                    "✅ **Focus Finished!** Great job! Take a break."
+                ],
+                'break_started': [
+                    "☕ **Break Time!** {duration} minutes to recharge.",
+                    "🛋️ **Break Started!** {duration} minutes of rest.",
+                    "☕ **Rest Period:** {duration} minutes to relax.",
+                    "🛋️ **Break Time:** {duration} minutes to recharge.",
+                    "☕ **Rest Started:** {duration} minutes of relaxation.",
+                    "🛋️ **Break Period:** {duration} minutes to rest."
+                ]
+            },
+            'goals': {
+                'created': [
+                    "🎯 **Goal Set!** '{goal}' is now your target.",
+                    "🏆 **Goal Created!** '{goal}' is your new objective.",
+                    "🎯 **Target Set!** '{goal}' is now your focus.",
+                    "🏆 **Goal Added!** '{goal}' is your new target.",
+                    "🎯 **Objective Set!** '{goal}' is now your goal.",
+                    "🏆 **Goal Established!** '{goal}' is your target."
+                ],
+                'progress': [
+                    "📈 **Goal Progress:** {goal} - {progress}% complete!",
+                    "🎯 **Progress Update:** {goal} - {progress}% done!",
+                    "📊 **Goal Status:** {goal} - {progress}% achieved!",
+                    "📈 **Progress Report:** {goal} - {progress}% complete!",
+                    "🎯 **Goal Update:** {goal} - {progress}% finished!",
+                    "📊 **Status Update:** {goal} - {progress}% done!"
+                ],
+                'completed': [
+                    "🎉 **GOAL ACHIEVED!** '{goal}' is complete! Congratulations!",
+                    "🏆 **GOAL COMPLETED!** '{goal}' is done! Amazing work!",
+                    "🎊 **TARGET REACHED!** '{goal}' achieved! Fantastic!",
+                    "🎉 **OBJECTIVE COMPLETE!** '{goal}' finished! Outstanding!",
+                    "🏆 **GOAL FINISHED!** '{goal}' completed! Brilliant!",
+                    "🎊 **TARGET ACHIEVED!** '{goal}' done! Incredible!"
+                ]
+            },
+            'habits': {
+                'tracked': [
+                    "✅ **Habit Tracked!** '{habit}' recorded for today.",
+                    "📊 **Habit Logged!** '{habit}' marked as complete.",
+                    "✅ **Habit Recorded!** '{habit}' tracked for today.",
+                    "📊 **Habit Updated!** '{habit}' logged successfully.",
+                    "✅ **Habit Marked!** '{habit}' completed today.",
+                    "📊 **Habit Tracked!** '{habit}' recorded for today."
+                ],
+                'streak': [
+                    "🔥 **Streak Update!** '{habit}' - {days} day streak!",
+                    "📈 **Streak Report!** '{habit}' - {days} days in a row!",
+                    "🔥 **Streak Status!** '{habit}' - {days} day streak!",
+                    "📈 **Streak Update!** '{habit}' - {days} consecutive days!",
+                    "🔥 **Streak Report!** '{habit}' - {days} days strong!",
+                    "📈 **Streak Status!** '{habit}' - {days} day streak!"
+                ]
+            }
+        }
+
     def _init_cloud_sync(self):
         """Initialize cloud sync services"""
         try:

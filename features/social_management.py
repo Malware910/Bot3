@@ -136,6 +136,11 @@ class SocialManager:
             sender_id = message.sender_id
             chat_id = message.chat_id
             
+            # Check if message is from the bot itself - skip AFK response
+            if message.from_id == (await self.client.get_me()).id:
+                logger.debug("Skipping AFK response for message from bot itself")
+                return False
+            
             # Check if we've already responded to this user recently
             current_time = datetime.now()
             if sender_id in self.afk_responses_sent:

@@ -279,3 +279,50 @@
 2025-08-23 04:41:07,169 - __main__ - INFO -   Logs: userbot.log
 2025-08-23 04:41:07,169 - __main__ - INFO - 🎉 System started successfully!
 2025-08-23 04:41:07,172 - __main__ - INFO - 📱 Press Ctrl+C to stop the system
+2025-08-23 05:21:01,334 - __main__ - INFO - 🛑 Received signal 2, shutting down...
+2025-08-23 05:21:01,357 - __main__ - INFO - 🛑 Stopping all processes...
+2025-08-23 05:21:01,377 - __main__ - INFO - ✅ userbot stopped
+2025-08-23 05:21:01,391 - __main__ - INFO - ✅ web_dashboard stopped
+2025-08-23 05:21:01,402 - __main__ - INFO - ✅ maintenance stopped
+2025-08-23 05:21:01,404 - __main__ - INFO - ✅ System shutdown complete
+2025-08-23 05:21:02,133 - __main__ - INFO - 🛑 Stopping all processes...
+2025-08-23 05:21:02,134 - __main__ - INFO - ✅ userbot stopped
+2025-08-23 05:21:02,134 - __main__ - INFO - ✅ web_dashboard stopped
+2025-08-23 05:21:02,134 - __main__ - INFO - ✅ maintenance stopped
+2025-08-23 05:21:02,135 - __main__ - INFO - ✅ System shutdown complete
+2025-08-23 05:23:43,919 - __main__ - INFO - 🚀 Starting Telegram Userbot System...
+2025-08-23 05:23:43,920 - __main__ - INFO - 🔍 Checking system dependencies...
+2025-08-23 05:23:43,951 - telethon.crypto.libssl - INFO - Failed to load SSL library: <class 'OSError'> (no library called "ssl" found)
+2025-08-23 05:23:43,953 - telethon.crypto.aes - INFO - cryptg module not installed and libssl not found, falling back to (slower) Python encryption
+2025-08-23 05:23:44,618 - __main__ - INFO - ✅ telethon
+2025-08-23 05:23:44,781 - __main__ - INFO - ✅ flask
+2025-08-23 05:23:44,951 - __main__ - INFO - ✅ sqlalchemy
+2025-08-23 05:23:44,954 - __main__ - INFO - ✅ cryptography
+2025-08-23 05:23:45,038 - __main__ - INFO - ✅ requests
+2025-08-23 05:23:45,039 - __main__ - ERROR - ❌ python-dotenv - MISSING
+2025-08-23 05:23:45,044 - __main__ - INFO - ✅ tgcrypto
+2025-08-23 05:23:45,044 - __main__ - ERROR - ❌ Missing packages: python-dotenv
+2025-08-23 05:23:45,045 - __main__ - INFO - 🔧 Installing missing packages...
+2025-08-23 05:23:47,934 - __main__ - INFO - ✅ Installed python-dotenv
+2025-08-23 05:23:47,935 - __main__ - INFO - 🔧 Checking configuration...
+2025-08-23 05:23:47,944 - __main__ - INFO - ✅ Configuration valid
+2025-08-23 05:23:47,944 - __main__ - INFO - 🤖 Starting Telegram Userbot...
+2025-08-23 05:23:47,957 - __main__ - INFO - ✅ Telegram Userbot started
+2025-08-23 05:23:47,957 - __main__ - INFO - 🌐 Starting Web Dashboard...
+2025-08-23 05:23:47,969 - __main__ - INFO - ✅ Web Dashboard started
+2025-08-23 05:23:47,973 - __main__ - INFO - ⚙️ Starting background tasks...
+2025-08-23 05:23:47,983 - __main__ - INFO - ✅ Background tasks started
+2025-08-23 05:23:50,992 - __main__ - INFO - 📊 System Status:
+2025-08-23 05:23:50,993 - __main__ - INFO - 🕐 Uptime: 0:00:07.073401
+2025-08-23 05:23:50,994 - __main__ - INFO -   userbot: 🟢 Running
+2025-08-23 05:23:50,994 - __main__ - INFO -   web_dashboard: 🟢 Running
+2025-08-23 05:23:50,995 - __main__ - INFO -   maintenance: 🟢 Running
+2025-08-23 05:23:50,995 - __main__ - INFO - 🌐 Web Dashboard:
+2025-08-23 05:23:50,996 - __main__ - INFO -   URL: http://127.0.0.1:5000
+2025-08-23 05:23:50,996 - __main__ - INFO -   Username: admin
+2025-08-23 05:23:50,997 - __main__ - INFO -   Password: admin123
+2025-08-23 05:23:50,998 - __main__ - INFO - 🤖 Telegram Userbot:
+2025-08-23 05:23:50,998 - __main__ - INFO -   Commands: /help for available commands
+2025-08-23 05:23:51,000 - __main__ - INFO -   Logs: userbot.log
+2025-08-23 05:23:51,000 - __main__ - INFO - 🎉 System started successfully!
+2025-08-23 05:23:51,001 - __main__ - INFO - 📱 Press Ctrl+C to stop the system

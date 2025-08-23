@@ -88,6 +88,265 @@ class WeatherManager:
             'rio de janeiro': {'lat': -22.9068, 'lon': -43.1729, 'country': 'Brazil'}
         }
 
+        # Sri Lankan weather data and locations
+        self.sri_lanka_weather = {
+            'western_province': {
+                'major_cities': {
+                    'colombo': {
+                        'name': 'Colombo',
+                        'coordinates': {'lat': 6.9271, 'lon': 79.8612},
+                        'elevation': 1,
+                        'climate': 'tropical_monsoon',
+                        'rainy_seasons': ['May-September', 'October-November'],
+                        'best_time': 'December-April',
+                        'local_tips': [
+                            'Carry an umbrella during monsoon season',
+                            'Avoid outdoor activities during heavy rains',
+                            'Best time for beach visits: December-April',
+                            'Traffic gets worse during rains'
+                        ]
+                    },
+                    'gampaha': {
+                        'name': 'Gampaha',
+                        'coordinates': {'lat': 7.0897, 'lon': 79.9995},
+                        'elevation': 12,
+                        'climate': 'tropical_monsoon',
+                        'rainy_seasons': ['May-September', 'October-November'],
+                        'best_time': 'December-April',
+                        'local_tips': [
+                            'Good for paddy cultivation areas',
+                            'Rivers may flood during heavy rains',
+                            'Best for nature walks in dry season'
+                        ]
+                    },
+                    'kalutara': {
+                        'name': 'Kalutara',
+                        'coordinates': {'lat': 6.5854, 'lon': 79.9607},
+                        'elevation': 5,
+                        'climate': 'tropical_monsoon',
+                        'rainy_seasons': ['May-September', 'October-November'],
+                        'best_time': 'December-April',
+                        'local_tips': [
+                            'Famous for beaches and coconut cultivation',
+                            'Best for beach activities in dry season',
+                            'Watch out for sea erosion during monsoon'
+                        ]
+                    },
+                    'negombo': {
+                        'name': 'Negombo',
+                        'coordinates': {'lat': 7.2095, 'lon': 79.8384},
+                        'elevation': 2,
+                        'climate': 'tropical_monsoon',
+                        'rainy_seasons': ['May-September', 'October-November'],
+                        'best_time': 'December-April',
+                        'local_tips': [
+                            'Famous fishing harbor - fresh seafood',
+                            'Best for beach activities in dry season',
+                            'Lagoon tours available year-round'
+                        ]
+                    }
+                },
+                'popular_villages': {
+                    'moratuwa': {
+                        'name': 'Moratuwa',
+                        'coordinates': {'lat': 6.7735, 'lon': 79.8816},
+                        'elevation': 3,
+                        'climate': 'tropical_monsoon',
+                        'local_tips': [
+                            'Famous for furniture making',
+                            'Good for traditional crafts',
+                            'Best visited in dry season'
+                        ]
+                    },
+                    'panadura': {
+                        'name': 'Panadura',
+                        'coordinates': {'lat': 6.7131, 'lon': 79.9026},
+                        'elevation': 4,
+                        'climate': 'tropical_monsoon',
+                        'local_tips': [
+                            'Famous for traditional medicine',
+                            'Good for Ayurvedic treatments',
+                            'Best in dry season for outdoor activities'
+                        ]
+                    },
+                    'wattala': {
+                        'name': 'Wattala',
+                        'coordinates': {'lat': 6.9895, 'lon': 79.8833},
+                        'elevation': 8,
+                        'climate': 'tropical_monsoon',
+                        'local_tips': [
+                            'Good for vegetable cultivation',
+                            'Rivers and canals for boat rides',
+                            'Best in dry season'
+                        ]
+                    },
+                    'seeduwa': {
+                        'name': 'Seeduwa',
+                        'coordinates': {'lat': 7.1204, 'lon': 79.8384},
+                        'elevation': 15,
+                        'climate': 'tropical_monsoon',
+                        'local_tips': [
+                            'Near Bandaranaike International Airport',
+                            'Good for bird watching',
+                            'Best in dry season for outdoor activities'
+                        ]
+                    },
+                    'horana': {
+                        'name': 'Horana',
+                        'coordinates': {'lat': 6.7153, 'lon': 80.0626},
+                        'elevation': 25,
+                        'climate': 'tropical_monsoon',
+                        'local_tips': [
+                            'Famous for rubber plantations',
+                            'Good for hiking in dry season',
+                            'Traditional village life experience'
+                        ]
+                    },
+                    'bandaragama': {
+                        'name': 'Bandaragama',
+                        'coordinates': {'lat': 6.7214, 'lon': 79.9885},
+                        'elevation': 12,
+                        'climate': 'tropical_monsoon',
+                        'local_tips': [
+                            'Good for paddy cultivation',
+                            'Traditional farming methods',
+                            'Best visited in harvest season'
+                        ]
+                    },
+                    'kesbewa': {
+                        'name': 'Kesbewa',
+                        'coordinates': {'lat': 6.6958, 'lon': 79.9387},
+                        'elevation': 8,
+                        'climate': 'tropical_monsoon',
+                        'local_tips': [
+                            'Famous for traditional fishing',
+                            'Good for seafood lovers',
+                            'Best in dry season for beach activities'
+                        ]
+                    },
+                    'maharagama': {
+                        'name': 'Maharagama',
+                        'coordinates': {'lat': 6.8480, 'lon': 79.9265},
+                        'elevation': 15,
+                        'climate': 'tropical_monsoon',
+                        'local_tips': [
+                            'Good for shopping and markets',
+                            'Traditional food available',
+                            'Best in dry season for outdoor activities'
+                        ]
+                    },
+                    'dehiwala': {
+                        'name': 'Dehiwala',
+                        'coordinates': {'lat': 6.8567, 'lon': 79.8612},
+                        'elevation': 5,
+                        'climate': 'tropical_monsoon',
+                        'local_tips': [
+                            'Famous for Dehiwala Zoo',
+                            'Good for family outings',
+                            'Best in dry season'
+                        ]
+                    },
+                    'mount_lavinia': {
+                        'name': 'Mount Lavinia',
+                        'coordinates': {'lat': 6.8397, 'lon': 79.8636},
+                        'elevation': 3,
+                        'climate': 'tropical_monsoon',
+                        'local_tips': [
+                            'Famous for Mount Lavinia Hotel',
+                            'Beautiful beach area',
+                            'Best for beach activities in dry season'
+                        ]
+                    }
+                }
+            },
+            'weather_patterns': {
+                'monsoon_seasons': {
+                    'southwest_monsoon': {
+                        'period': 'May-September',
+                        'description': 'Yala monsoon brings heavy rains to western and southern regions',
+                        'impact': 'Heavy rainfall, flooding, traffic delays',
+                        'advice': 'Carry umbrella, avoid outdoor activities during heavy rains'
+                    },
+                    'northeast_monsoon': {
+                        'period': 'October-November',
+                        'description': 'Maha monsoon brings moderate rains',
+                        'impact': 'Moderate rainfall, cooler temperatures',
+                        'advice': 'Light rain gear, good for indoor activities'
+                    }
+                },
+                'dry_season': {
+                    'period': 'December-April',
+                    'description': 'Best weather for outdoor activities',
+                    'impact': 'Sunny days, low humidity, perfect for tourism',
+                    'advice': 'Best time for beach visits, hiking, and outdoor activities'
+                }
+            },
+            'cultural_weather_tips': {
+                'festivals': {
+                    'sinhala_tamil_new_year': {
+                        'period': 'April',
+                        'weather': 'Hot and dry',
+                        'advice': 'Perfect for outdoor celebrations and games'
+                    },
+                    'vesak': {
+                        'period': 'May',
+                        'weather': 'Start of monsoon',
+                        'advice': 'Carry umbrella for lantern viewing'
+                    },
+                    'poson': {
+                        'period': 'June',
+                        'weather': 'Monsoon season',
+                        'advice': 'Indoor activities recommended'
+                    },
+                    'esala_perahera': {
+                        'period': 'July-August',
+                        'weather': 'Monsoon season',
+                        'advice': 'Bring rain gear for processions'
+                    }
+                },
+                'agricultural_seasons': {
+                    'yala_season': {
+                        'period': 'May-August',
+                        'crops': 'Rice, vegetables',
+                        'weather': 'Monsoon rains',
+                        'advice': 'Good for visiting paddy fields'
+                    },
+                    'maha_season': {
+                        'period': 'September-March',
+                        'crops': 'Rice, fruits',
+                        'weather': 'Mixed conditions',
+                        'advice': 'Best for agricultural tourism'
+                    }
+                }
+            },
+            'local_weather_advice': {
+                'rainy_days': [
+                    'Carry a compact umbrella',
+                    'Wear quick-dry clothing',
+                    'Avoid white clothes (mud stains)',
+                    'Use waterproof footwear',
+                    'Plan indoor activities',
+                    'Check traffic updates'
+                ],
+                'sunny_days': [
+                    'Use high SPF sunscreen',
+                    'Stay hydrated with coconut water',
+                    'Wear light cotton clothes',
+                    'Plan outdoor activities early morning or late afternoon',
+                    'Visit beaches and parks',
+                    'Enjoy fresh fruit from local vendors'
+                ],
+                'humid_days': [
+                    'Stay in air-conditioned places',
+                    'Drink plenty of water',
+                    'Wear breathable fabrics',
+                    'Avoid heavy physical activities',
+                    'Use talcum powder',
+                    'Take frequent showers'
+                ]
+            }
+        }
+
     def get_temperature_description(self, temp: float) -> Dict:
         """Get temperature description and emoji"""
         for range_name, range_data in self.temperature_ranges.items():
@@ -465,3 +724,260 @@ class WeatherManager:
         except Exception as e:
             logger.error(f"Error comparing weather: {e}")
             return "❌ Error comparing weather. Please try again."
+
+    def get_sri_lanka_weather(self, location: str = None) -> str:
+        """Get Sri Lankan weather information with cultural context"""
+        try:
+            if not location:
+                location = 'colombo'  # Default to Colombo
+            
+            location = location.lower().replace(' ', '_')
+            
+            # Check if location exists in our database
+            if location in self.sri_lanka_weather['western_province']['major_cities']:
+                city_data = self.sri_lanka_weather['western_province']['major_cities'][location]
+                return self._format_sri_lanka_city_weather(city_data)
+            elif location in self.sri_lanka_weather['western_province']['popular_villages']:
+                village_data = self.sri_lanka_weather['western_province']['popular_villages'][location]
+                return self._format_sri_lanka_village_weather(village_data)
+            else:
+                return self._get_sri_lanka_general_weather(location)
+                
+        except Exception as e:
+            logger.error(f"Error getting Sri Lanka weather: {e}")
+            return "❌ Sorry, I couldn't get weather information for that location."
+
+    def _format_sri_lanka_city_weather(self, city_data: Dict) -> str:
+        """Format weather information for Sri Lankan cities"""
+        current_month = datetime.now().strftime('%B')
+        
+        weather_info = f"🌤️ **{city_data['name']} Weather Information**\n\n"
+        weather_info += f"📍 **Location:** {city_data['name']}, Western Province\n"
+        weather_info += f"🌡️ **Climate:** Tropical Monsoon\n"
+        weather_info += f"🏔️ **Elevation:** {city_data['elevation']}m above sea level\n\n"
+        
+        # Current season advice
+        if current_month in ['May', 'June', 'July', 'August', 'September']:
+            weather_info += "🌧️ **Current Season:** Southwest Monsoon (Yala)\n"
+            weather_info += "⚠️ **Weather:** Heavy rains, high humidity\n"
+            weather_info += "💡 **Advice:** Carry umbrella, avoid outdoor activities during heavy rains\n\n"
+        elif current_month in ['October', 'November']:
+            weather_info += "🌦️ **Current Season:** Northeast Monsoon (Maha)\n"
+            weather_info += "🌧️ **Weather:** Moderate rains, cooler temperatures\n"
+            weather_info += "💡 **Advice:** Light rain gear, good for indoor activities\n\n"
+        else:
+            weather_info += "☀️ **Current Season:** Dry Season\n"
+            weather_info += "🌞 **Weather:** Sunny days, low humidity\n"
+            weather_info += "💡 **Advice:** Perfect for outdoor activities and tourism\n\n"
+        
+        # Local tips
+        weather_info += "🎯 **Local Tips:**\n"
+        for tip in city_data['local_tips']:
+            weather_info += f"• {tip}\n"
+        
+        weather_info += f"\n📅 **Best Time to Visit:** {city_data['best_time']}\n"
+        weather_info += f"🌧️ **Rainy Seasons:** {', '.join(city_data['rainy_seasons'])}\n"
+        
+        return weather_info
+
+    def _format_sri_lanka_village_weather(self, village_data: Dict) -> str:
+        """Format weather information for Sri Lankan villages"""
+        current_month = datetime.now().strftime('%B')
+        
+        weather_info = f"🏘️ **{village_data['name']} Village Weather**\n\n"
+        weather_info += f"📍 **Location:** {village_data['name']}, Western Province\n"
+        weather_info += f"🌡️ **Climate:** Tropical Monsoon\n"
+        weather_info += f"🏔️ **Elevation:** {village_data['elevation']}m above sea level\n\n"
+        
+        # Current season advice
+        if current_month in ['May', 'June', 'July', 'August', 'September']:
+            weather_info += "🌧️ **Current Season:** Southwest Monsoon (Yala)\n"
+            weather_info += "⚠️ **Weather:** Heavy rains, flooding possible\n"
+            weather_info += "💡 **Advice:** Check road conditions, carry rain gear\n\n"
+        elif current_month in ['October', 'November']:
+            weather_info += "🌦️ **Current Season:** Northeast Monsoon (Maha)\n"
+            weather_info += "🌧️ **Weather:** Moderate rains, good for agriculture\n"
+            weather_info += "💡 **Advice:** Good time to see traditional farming\n\n"
+        else:
+            weather_info += "☀️ **Current Season:** Dry Season\n"
+            weather_info += "🌞 **Weather:** Perfect for village visits\n"
+            weather_info += "💡 **Advice:** Best time for traditional activities\n\n"
+        
+        # Local tips
+        weather_info += "🎯 **Village Highlights:**\n"
+        for tip in village_data['local_tips']:
+            weather_info += f"• {tip}\n"
+        
+        return weather_info
+
+    def get_sri_lanka_monsoon_info(self) -> str:
+        """Get detailed monsoon information for Sri Lanka"""
+        monsoon_info = "🌧️ **Sri Lankan Monsoon Seasons**\n\n"
+        
+        monsoon_info += "**🌊 Southwest Monsoon (Yala)**\n"
+        monsoon_info += f"📅 **Period:** {self.sri_lanka_weather['weather_patterns']['monsoon_seasons']['southwest_monsoon']['period']}\n"
+        monsoon_info += f"📝 **Description:** {self.sri_lanka_weather['weather_patterns']['monsoon_seasons']['southwest_monsoon']['description']}\n"
+        monsoon_info += f"⚠️ **Impact:** {self.sri_lanka_weather['weather_patterns']['monsoon_seasons']['southwest_monsoon']['impact']}\n"
+        monsoon_info += f"💡 **Advice:** {self.sri_lanka_weather['weather_patterns']['monsoon_seasons']['southwest_monsoon']['advice']}\n\n"
+        
+        monsoon_info += "**🌦️ Northeast Monsoon (Maha)**\n"
+        monsoon_info += f"📅 **Period:** {self.sri_lanka_weather['weather_patterns']['monsoon_seasons']['northeast_monsoon']['period']}\n"
+        monsoon_info += f"📝 **Description:** {self.sri_lanka_weather['weather_patterns']['monsoon_seasons']['northeast_monsoon']['description']}\n"
+        monsoon_info += f"⚠️ **Impact:** {self.sri_lanka_weather['weather_patterns']['monsoon_seasons']['northeast_monsoon']['impact']}\n"
+        monsoon_info += f"💡 **Advice:** {self.sri_lanka_weather['weather_patterns']['monsoon_seasons']['northeast_monsoon']['advice']}\n\n"
+        
+        monsoon_info += "**☀️ Dry Season**\n"
+        monsoon_info += f"📅 **Period:** {self.sri_lanka_weather['weather_patterns']['dry_season']['period']}\n"
+        monsoon_info += f"📝 **Description:** {self.sri_lanka_weather['weather_patterns']['dry_season']['description']}\n"
+        monsoon_info += f"⚠️ **Impact:** {self.sri_lanka_weather['weather_patterns']['dry_season']['impact']}\n"
+        monsoon_info += f"💡 **Advice:** {self.sri_lanka_weather['weather_patterns']['dry_season']['advice']}\n"
+        
+        return monsoon_info
+
+    def get_sri_lanka_festival_weather(self, festival: str = None) -> str:
+        """Get weather information for Sri Lankan festivals"""
+        if not festival:
+            current_month = datetime.now().strftime('%B')
+            festivals = []
+            for fest, data in self.sri_lanka_weather['cultural_weather_tips']['festivals'].items():
+                if current_month in data['period']:
+                    festivals.append(fest)
+            
+            if festivals:
+                festival = festivals[0]
+            else:
+                return "🎭 **No major festivals this month.**\n\nUse `/weather_festival <festival_name>` for specific festival weather info."
+        
+        festival = festival.lower().replace(' ', '_')
+        
+        if festival in self.sri_lanka_weather['cultural_weather_tips']['festivals']:
+            fest_data = self.sri_lanka_weather['cultural_weather_tips']['festivals'][festival]
+            
+            festival_info = f"🎭 **{festival.replace('_', ' ').title()} Weather Guide**\n\n"
+            festival_info += f"📅 **Period:** {fest_data['period']}\n"
+            festival_info += f"🌤️ **Weather:** {fest_data['weather']}\n"
+            festival_info += f"💡 **Advice:** {fest_data['advice']}\n\n"
+            
+            # Add cultural context
+            if festival == 'sinhala_tamil_new_year':
+                festival_info += "🎊 **Cultural Context:** Traditional games, family gatherings, and outdoor celebrations are common.\n"
+            elif festival == 'vesak':
+                festival_info += "🕯️ **Cultural Context:** Lantern displays, temple visits, and spiritual activities.\n"
+            elif festival == 'poson':
+                festival_info += "🌙 **Cultural Context:** Religious processions and temple ceremonies.\n"
+            elif festival == 'esala_perahera':
+                festival_info += "🐘 **Cultural Context:** Grand processions with elephants, dancers, and traditional music.\n"
+            
+            return festival_info
+        else:
+            return "❌ Festival not found. Available festivals: Sinhala Tamil New Year, Vesak, Poson, Esala Perahera"
+
+    def get_sri_lanka_agricultural_weather(self) -> str:
+        """Get agricultural weather information for Sri Lanka"""
+        current_month = datetime.now().strftime('%B')
+        
+        agri_info = "🌾 **Sri Lankan Agricultural Seasons**\n\n"
+        
+        # Determine current agricultural season
+        if current_month in ['May', 'June', 'July', 'August']:
+            season_data = self.sri_lanka_weather['cultural_weather_tips']['agricultural_seasons']['yala_season']
+            agri_info += "🌱 **Current Season:** Yala Season\n"
+        else:
+            season_data = self.sri_lanka_weather['cultural_weather_tips']['agricultural_seasons']['maha_season']
+            agri_info += "🌾 **Current Season:** Maha Season\n"
+        
+        agri_info += f"📅 **Period:** {season_data['period']}\n"
+        agri_info += f"🌾 **Crops:** {season_data['crops']}\n"
+        agri_info += f"🌤️ **Weather:** {season_data['weather']}\n"
+        agri_info += f"💡 **Advice:** {season_data['advice']}\n\n"
+        
+        agri_info += "**🌾 Yala Season (May-August)**\n"
+        yala_data = self.sri_lanka_weather['cultural_weather_tips']['agricultural_seasons']['yala_season']
+        agri_info += f"📅 **Period:** {yala_data['period']}\n"
+        agri_info += f"🌾 **Crops:** {yala_data['crops']}\n"
+        agri_info += f"🌤️ **Weather:** {yala_data['weather']}\n"
+        agri_info += f"💡 **Advice:** {yala_data['advice']}\n\n"
+        
+        agri_info += "**🌾 Maha Season (September-March)**\n"
+        maha_data = self.sri_lanka_weather['cultural_weather_tips']['agricultural_seasons']['maha_season']
+        agri_info += f"📅 **Period:** {maha_data['period']}\n"
+        agri_info += f"🌾 **Crops:** {maha_data['crops']}\n"
+        agri_info += f"🌤️ **Weather:** {maha_data['weather']}\n"
+        agri_info += f"💡 **Advice:** {maha_data['advice']}\n"
+        
+        return agri_info
+
+    def get_sri_lanka_weather_tips(self, weather_type: str = None) -> str:
+        """Get weather-specific tips for Sri Lanka"""
+        if not weather_type:
+            current_month = datetime.now().strftime('%B')
+            if current_month in ['May', 'June', 'July', 'August', 'September']:
+                weather_type = 'rainy_days'
+            elif current_month in ['December', 'January', 'February', 'March', 'April']:
+                weather_type = 'sunny_days'
+            else:
+                weather_type = 'humid_days'
+        
+        weather_type = weather_type.lower().replace(' ', '_')
+        
+        if weather_type in self.sri_lanka_weather['local_weather_advice']:
+            tips = self.sri_lanka_weather['local_weather_advice'][weather_type]
+            
+            if weather_type == 'rainy_days':
+                title = "🌧️ **Rainy Day Tips for Sri Lanka**"
+                emoji = "☔"
+            elif weather_type == 'sunny_days':
+                title = "☀️ **Sunny Day Tips for Sri Lanka**"
+                emoji = "🌞"
+            else:
+                title = "💧 **Humid Day Tips for Sri Lanka**"
+                emoji = "💦"
+            
+            tips_info = f"{title}\n\n"
+            for tip in tips:
+                tips_info += f"{emoji} {tip}\n"
+            
+            return tips_info
+        else:
+            return "❌ Weather type not found. Available types: rainy_days, sunny_days, humid_days"
+
+    def get_sri_lanka_cities_list(self) -> str:
+        """Get list of available Sri Lankan cities and villages"""
+        cities_info = "🏙️ **Western Province Cities & Villages**\n\n"
+        
+        cities_info += "**🏙️ Major Cities:**\n"
+        for city_key, city_data in self.sri_lanka_weather['western_province']['major_cities'].items():
+            cities_info += f"• {city_data['name']} - {city_data['local_tips'][0]}\n"
+        
+        cities_info += "\n**🏘️ Popular Villages:**\n"
+        for village_key, village_data in self.sri_lanka_weather['western_province']['popular_villages'].items():
+            cities_info += f"• {village_data['name']} - {village_data['local_tips'][0]}\n"
+        
+        cities_info += "\n💡 **Usage:** `/weather_srilanka <city_or_village_name>`"
+        
+        return cities_info
+
+    def _get_sri_lanka_general_weather(self, location: str) -> str:
+        """Get general weather information for Sri Lanka"""
+        general_info = f"🌤️ **Weather Information for {location.title()}**\n\n"
+        general_info += "📍 **Location:** Western Province, Sri Lanka\n"
+        general_info += "🌡️ **Climate:** Tropical Monsoon\n\n"
+        
+        current_month = datetime.now().strftime('%B')
+        
+        if current_month in ['May', 'June', 'July', 'August', 'September']:
+            general_info += "🌧️ **Current Season:** Southwest Monsoon (Yala)\n"
+            general_info += "⚠️ **Weather:** Heavy rains, high humidity\n"
+            general_info += "💡 **Advice:** Carry umbrella, avoid outdoor activities during heavy rains\n"
+        elif current_month in ['October', 'November']:
+            general_info += "🌦️ **Current Season:** Northeast Monsoon (Maha)\n"
+            general_info += "🌧️ **Weather:** Moderate rains, cooler temperatures\n"
+            general_info += "💡 **Advice:** Light rain gear, good for indoor activities\n"
+        else:
+            general_info += "☀️ **Current Season:** Dry Season\n"
+            general_info += "🌞 **Weather:** Sunny days, low humidity\n"
+            general_info += "💡 **Advice:** Perfect for outdoor activities and tourism\n"
+        
+        general_info += "\n💡 **Try:** `/weather_srilanka_cities` for specific locations"
+        
+        return general_info

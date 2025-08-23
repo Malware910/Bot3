@@ -377,3 +377,31 @@
 2025-08-23 05:07:54,142 - __main__ - WARNING - Spam detected from user 1214506912: {'is_spam': True, 'spam_score': 2.5, 'keywords_found': ['free (suspicious)'], 'action_taken': 'warn', 'user_id': 1214506912, 'chat_id': 1214506912, 'message': 'Free'}
 2025-08-23 05:07:54,189 - features.spam_detection - WARNING - User 1214506912 has 1 spam violations in 300s window
 2025-08-23 05:07:54,191 - __main__ - ERROR - Error handling spam message: 'NoneType' object has no attribute 'username'
+2025-08-23 05:21:01,289 - __main__ - INFO - Received signal 2, shutting down...
+2025-08-23 05:21:01,299 - __main__ - INFO - Stopping Telegram Userbot...
+2025-08-23 05:23:49,268 - __main__ - INFO - Database initialized successfully
+2025-08-23 05:23:49,271 - __main__ - INFO - Telegram client initialized
+2025-08-23 05:23:49,271 - features.privacy_security - INFO - Auto-delete thread started
+2025-08-23 05:23:49,287 - features.productivity - INFO - Reminder thread started
+2025-08-23 05:23:49,291 - __main__ - INFO - Feature managers initialized
+2025-08-23 05:23:49,291 - __main__ - INFO - Event handlers configured
+2025-08-23 05:23:49,292 - __main__ - INFO - Starting Telegram Userbot...
+2025-08-23 05:23:49,292 - telethon.network.mtprotosender - INFO - Connecting to 91.108.56.145:443/TcpFull...
+2025-08-23 05:23:49,407 - telethon.network.mtprotosender - INFO - Connection to 91.108.56.145:443/TcpFull complete!
+2025-08-23 05:23:49,902 - __main__ - INFO - Logged in as: Sahan (@Trex510)
+2025-08-23 05:23:49,902 - __main__ - INFO - Checking for missed messages...
+2025-08-23 05:23:50,535 - __main__ - INFO - Spam analysis for message 'Free': {'is_spam': True, 'spam_score': 2.5, 'keywords_found': ['free (suspicious)'], 'action_taken': 'warn', 'user_id': 1214506912, 'chat_id': 1214506912, 'message': 'Free'}
+2025-08-23 05:23:50,536 - __main__ - WARNING - SPAM DETECTED! Score: 2.5, Keywords: ['free (suspicious)']
+2025-08-23 05:23:50,536 - __main__ - WARNING - Spam detected from user 1214506912: {'is_spam': True, 'spam_score': 2.5, 'keywords_found': ['free (suspicious)'], 'action_taken': 'warn', 'user_id': 1214506912, 'chat_id': 1214506912, 'message': 'Free'}
+2025-08-23 05:23:50,646 - features.spam_detection - WARNING - User 1214506912 has 1 spam violations in 300s window
+2025-08-23 05:23:50,651 - features.psychological_warfare - INFO - Loaded 1 terminated users from database
+2025-08-23 05:23:50,651 - features.psychological_warfare - INFO - Initializing advanced psychological warfare features
+2025-08-23 05:23:50,652 - features.psychological_warfare - INFO - Psychological attack on user 1214506912: general_spam (level 0, threat: elevated)
+2025-08-23 05:24:03,494 - __main__ - INFO - Spam analysis for message '/help': {'is_spam': False, 'spam_score': 0.0, 'keywords_found': [], 'action_taken': 'none', 'user_id': 1214506912, 'chat_id': 1214506912, 'message': '/help'}
+2025-08-23 05:24:03,510 - __main__ - INFO - Command received: /help with args: []
+2025-08-23 05:24:04,086 - __main__ - INFO - Processed 1 missed messages while offline
+2025-08-23 05:24:04,250 - __main__ - INFO - Userbot started successfully!
+2025-08-23 05:24:24,521 - __main__ - INFO - Spam analysis for message '/weather kotugoda': {'is_spam': False, 'spam_score': 0.0, 'keywords_found': [], 'action_taken': 'none', 'user_id': 1214506912, 'chat_id': 1214506912, 'message': '/weather kotugoda'}
+2025-08-23 05:24:24,536 - __main__ - INFO - Command received: /weather with args: ['kotugoda']
+2025-08-23 05:24:41,429 - __main__ - INFO - Spam analysis for message '/weather ja-elA': {'is_spam': False, 'spam_score': 0.0, 'keywords_found': [], 'action_taken': 'none', 'user_id': 1214506912, 'chat_id': 1214506912, 'message': '/weather ja-elA'}
+2025-08-23 05:24:41,537 - __main__ - INFO - Command received: /weather with args: ['ja-elA']
